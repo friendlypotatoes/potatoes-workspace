@@ -1,0 +1,108 @@
+---
+name: whats-next
+description: Answer "where does everything stand, and what do I do next?" in one read. It gathers the live state of the project (working tree, open pull requests and issues, ClickUp cards, the state file, the TODOS "Next", open docs questions, recent failures, the user's own asks), merges items that describe the same thing, gives every open item a weight with the arithmetic visible, sorts them into P0-P3, drops what is already done, and turns the top of the list into a plan the user approves before anything starts. Use when the user says "what's next", "where do we stand", "where does everything stand", "what is the state of things", "what should I do next", "status of everything", "give me the picture", "what is left", "what is on fire", "triage the backlog", "what do I do this week", "I am back after a week, what happened", or asks what to work on now without naming a single task — even when they do not name this skill.
+---
+
+# whats-next: the state, the weight, the next thing
+
+One read answers two questions: where everything stands, and what to do next. This skill reads only. It starts no
+work, writes no file, commits nothing.
+
+## Step 1. Gather the live state
+
+Fetch once, read once. A list built from memory of an earlier turn is not state. Each row carries its source and the
+time it was read.
+
+| Source | Run or read | If missing |
+|---|---|---|
+| Working tree and branches | `git status --short`, `git log --oneline -15`, `git branch -vv` | Not a repo: say so, skip the git rows |
+| Open pull requests and their checks | `gh pr list` when `gh` exists (see below), else `git log --all`, the PR branch, or the user | One line: "PR state unavailable, no `gh`" |
+| Open issues | The ClickUp tool, or the user's paste | One line: "issue state unavailable" |
+| ClickUp cards | `clickup_filter_tasks` for `to do`, `progress`, `in qa` (`clickup-work` for the queries) | No auth: write it, continue |
+| Session state | `~/.agent/STATE.md`: branch, last 3 decisions, top open task | Absent: say so and continue |
+| Project backlog | The project's `TODOS.md` "Next" | Absent: the docs questions row covers it |
+| Open questions | The project's `docs/` open questions file | Absent: say which file was looked for |
+| Recent failures | CI logs, the app's error log, the last deploy's result | No access: name it as unknown, not as green |
+| The user's asks | This conversation, from the start of the session | None yet: say so |
+
+**Check for `gh` first.** Run `command -v gh`. When it prints nothing, pull-request and issue state have to come from
+`git`, from the ClickUp tool, or from the user, and the report names them as unavailable in that run — every time.
+
+Done when every row in the table is either read with a timestamp or recorded as unavailable with its reason.
+
+## Step 2. Merge by subject, not by source
+
+One card, one issue and one TODO line that describe the same thing are one item. The merged item lists which sources
+named it. An item with three sources is usually more urgent than one with one source, because three places drifted
+apart and none of them closed it. Say that in its row.
+
+## Step 3. Weight each item, with the arithmetic shown
+
+Five inputs, each scored 1-5, each with a one-line reason:
+
+| Input | 5 | 1 |
+|---|---|---|
+| Impact | A customer or money breaks | An internal annoyance |
+| Reach | Many flows or people | One screen, one person |
+| Age | Waited a long time, from the dates in its sources | Opened today |
+| Leak | Grows if left alone (data drift, backlog, a security gap) | Stays exactly as it is |
+| Confidence | The evidence is a command or a file and line | A claim with nothing behind it |
+
+The weight: `Impact x Reach + Age + Leak`. Keep the formula literal in the table, so a human argues with one row
+instead of the whole list. A Confidence of 1-2 drops the item one band, and the reason says what would raise it.
+
+| Item | Sources | Impact | Reach | Age | Leak | Conf | Weight | Band |
+|---|---|---|---|---|---|---|---|---|
+| Go-live blocks on a wrong tax line | card, docs | 5 (money) | 4 | 3 | 4 | 4 | 27 | P0 |
+
+## Step 4. Bands
+
+| Band | Meaning |
+|---|---|
+| P0 | A person or money is blocked today |
+| P1 | This week |
+| P2 | Next |
+| P3 | Stale, answered, or already done |
+
+Every item lands in exactly one band, and the band follows from the weight, not from how loudly the source said it.
+
+## Step 5. The already-done check
+
+Before an item is listed, search `git log` for the commit, the closed issue, and the docs for the claim. A list that
+contains work already finished loses trust in the whole list, in this library and in every later one, so a finished
+item goes to P3 with the commit that closed it. This has happened before; that is why the check is a step.
+
+## Step 6. The summary, in plain words
+
+Four short paragraphs, no tables: the one thing on fire; the three that matter this week; what looks urgent and is not,
+with the reason; and what is unknown because a source could not be read.
+
+## Step 7. The plan
+
+The top 5 in dependency order, not weight order. Say so, and say what reordering costs. One line each:
+
+| What | The check that proves it done | Owns it | Unblocks |
+|---|---|---|---|
+| Fix the tax line mapping | `bun test tax` fails before, passes after | implementor | the go-live card, two invoices |
+
+Then what to drop, and why (already done, misweighted, or not this user's call).
+
+## Step 8. The approval gate and the routing
+
+Nothing starts before the user picks. Report first, then stop.
+
+| The user picks | Then |
+|---|---|
+| A pile of 5 or more items, or a job longer than one session | `fan-out` |
+| A ClickUp card, to plan or to fix | `clickup-work` |
+| An evening queue | `overnight-queue` |
+| A design question that needs a verdict | `architecture-evaluation-atam` |
+| One item, small and clear | This session does it, after the user says go |
+
+## Rules
+
+- This skill reads only. It starts no work and writes no file.
+- A weight is a judgement. The reason column is what makes it reviewable, not the number.
+- An item that reappears in three consecutive runs with no action is either misweighted or should be dropped. Say
+  which, out loud, in the third run.
+- A source that could not be read is listed, never dropped. Silence is not green.
