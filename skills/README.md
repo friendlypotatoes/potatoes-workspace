@@ -20,6 +20,7 @@ scripts or templates it needs. Copy a folder into your agent's skills directory 
 | [architecture-evaluation-atam](architecture-evaluation-atam/SKILL.md) | Grills a design, plan or flow with ATAM vocabulary and produces the verdict report. |
 | [verdict-triage](verdict-triage/SKILL.md) | Turn an evaluation's verdict into findings, decisions, tests and next actions. |
 | [ambiguous-sweep](ambiguous-sweep/SKILL.md) | Finds the spots where two careful readers can both be right, and the smallest change that settles each. |
+| [fan-out](fan-out/SKILL.md) | A long pile of work: advisor (a herdr tab over `hc`), one reviewer, waves of workers, four approval gates, and a PR round that ends in SHIP or NOT SHIP. |
 | [clickup-work](clickup-work/SKILL.md) | Card batches for morning triage: bugs, requests, tasks to done, QA re-checks. |
 | [docs-sync](docs-sync/SKILL.md) | Moves what was learned in findings, chats and comments into the doc under `docs/` that owns it. |
 
