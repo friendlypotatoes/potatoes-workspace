@@ -76,8 +76,11 @@ Then offer, and do only after the user says yes:
 
 ## Known projects
 
-| Project | ClickUp folder | Repos (`~/molca/sic/…`) | Branch |
-|---|---|---|---|
-| Inafood SIC | `Inafood - Sic` (id 90160515366): lists Bug, Request, Story | `api`, `backoffice` (web), `hmi`, `tv`, `cron`, `manufacture-mirrored` | `develop-server` |
+This file is public, so the real project map (client names, folder ids, repo paths) stays in your agent's private
+memory, not here. One row looks like this:
 
-Statuses in Inafood SIC: backlog → to do → progress → in qa → ready to deploy → Closed.
+| Project | ClickUp folder | Repos | Branch |
+|---|---|---|---|
+| `<project>` | `<folder name>` (id `<folder id>`): lists Bug, Request, Story | `<repo>`, `<repo>` | `<working branch>` |
+
+Statuses in the example project: backlog → to do → progress → in qa → ready to deploy → Closed.

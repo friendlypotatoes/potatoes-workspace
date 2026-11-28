@@ -16,9 +16,9 @@ scripts or templates it needs. Copy a folder into your agent's skills directory 
 
 | Skill | What it does |
 |---|---|
-| [clickup-work](clickup-work/SKILL.md) | Card batches for morning triage: bugs, requests, tasks to done, QA re-checks. |
 | [verdict-triage](verdict-triage/SKILL.md) | Turn an evaluation's verdict into findings, decisions, tests and next actions. |
-| [ohara-core-docs](ohara-core-docs/SKILL.md) | Sync Core-relevant design docs to the ohara-core workspace. |
+| [clickup-work](clickup-work/SKILL.md) | Card batches for morning triage: bugs, requests, tasks to done, QA re-checks. |
+| [docs-sync](docs-sync/SKILL.md) | Moves what was learned in findings, chats and comments into the doc under `docs/` that owns it. |
 
 Only skills I created live here. Skills from shared plugins or other authors are not republished in
 this repo.

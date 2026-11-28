@@ -11,7 +11,7 @@ Sections:
 
 1. `## Where we are` — per project: branch, open PRs, last merge.
 2. `## Last 3 decisions` — one line each: date, decision, source.
-3. `## Open work (top 3)` — the next action per project. In molca-id/ohara the source is `docs/core/TODOS.md`, "Next", the top item.
+3. `## Open work (top 3)` — the next action per project. The source is the project's `TODOS.md`, "Next", the top item.
 4. `## Do not do / already tried` — things tried and rejected, known-broken things.
 
 Rules: short plain lines. No secrets, tokens, passwords or credentials in this file. Never write it to /tmp.
