@@ -11,7 +11,7 @@ Rewrite `~/.agent/STATE.md` (max 30 lines: where we are, last 3 decisions, open 
 
 ## 2. Choose the queue (1 to 3 tasks)
 
-Take task names from the user, or propose mechanical items from the top of `docs/core/TODOS.md`. Each task must pass the sleeping test: the user can verify the result in under 2 minutes in the morning. Shrink or drop any task that fails it.
+Take task names from the user, or propose mechanical items from the top of the project's `TODOS.md` "Next". Each task must pass the sleeping test: the user can verify the result in under 2 minutes in the morning. Shrink or drop any task that fails it.
 
 Never queue: design decisions, money or licensing logic, work blocked on a person, anything that touches `main`, servers or secrets, anything that deletes data.
 

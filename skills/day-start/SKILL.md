@@ -13,7 +13,7 @@ Read `~/.agent/STATE.md`. Answer three questions in one short block: current bra
 
 ## 2. What changed since yesterday
 
-Run for each active repository (at least molca-id/ohara):
+Run for each active repository (at least the main project repo):
 
 ```sh
 git log --oneline --since=yesterday
@@ -27,13 +27,13 @@ Read the delta only. Do not re-read whole documents. Documents are read when a t
 
 In this order:
 
-1. New review comments on the open pull requests. The CTO (molca01) answers the yes/no questions of the PR "Notes". List his open questions first: an overnight answer unblocks work.
+1. New review comments on the open pull requests. The CTO answers the yes/no questions of the PR "Notes". List the open questions first: an overnight answer unblocks work.
 2. ClickUp cards in "to do" (the clickup-work skill, or the ClickUp tool). Offer to work them, do not start them here.
 3. Red CI or failing checks that touch the user's work.
 
 ## 4. The day plan
 
-Propose 2-3 tasks: the top of `docs/core/TODOS.md` "Next" (in molca-id/ohara), plus any "waiting for a person" item whose answer arrived in step 3. One line per task: goal, the check that proves it, blocker if any. Ask the user to approve or trim.
+Propose 2-3 tasks: the top of the project's `TODOS.md` "Next", plus any "waiting for a person" item whose answer arrived in step 3. One line per task: goal, the check that proves it, blocker if any. Ask the user to approve or trim.
 
 ## 5. Guardrail and state
 

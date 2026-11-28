@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// OKF v0.2 template compiler — standalone port of the ohara workspace compiler's
+// OKF v0.2 template compiler — standalone port of the workspace knowledge compiler's
 // knowledge/templates -> answer-template semantics (parse, validate, compile; one way).
 //
 //   node scripts/okf.mjs          compile knowledge/templates/*.md -> knowledge/generated/answer-templates.json
