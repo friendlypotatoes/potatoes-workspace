@@ -31,3 +31,4 @@ edit an old record; add a new one that supersedes it.
 | [0001](adr/0001-release-workflow-comes-first.md) | The Release workflow comes first; the done gate runs before any publish. |
 | [0002](adr/0002-okf-v02-for-the-knowledge-bundle.md) | OKF v0.2 is the knowledge format, compiled one way by `scripts/okf.mjs`. |
 | [0003](adr/0003-only-self-created-skills-are-published.md) | Only skills I created are published here; plugin and third-party skills are not republished. |
+| [0004](adr/0004-four-skills-added-after-the-findings.md) | Four skills were added after the findings; the deferral in `docs/FINDINGS.md` is not lifted. Proposed: the owner writes the reason. |
