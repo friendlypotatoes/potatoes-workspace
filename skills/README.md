@@ -17,6 +17,7 @@ scripts or templates it needs. Copy a folder into your agent's skills directory 
 | Skill | What it does |
 |---|---|
 | [whats-next](whats-next/SKILL.md) | The state of everything — code, flows, bugs, PRs, cards, errors — weighted and banded, then a plan for the user to approve. |
+| [architecture-evaluation-atam](architecture-evaluation-atam/SKILL.md) | Grills a design, plan or flow with ATAM vocabulary and produces the verdict report. |
 | [verdict-triage](verdict-triage/SKILL.md) | Turn an evaluation's verdict into findings, decisions, tests and next actions. |
 | [ambiguous-sweep](ambiguous-sweep/SKILL.md) | Finds the spots where two careful readers can both be right, and the smallest change that settles each. |
 | [clickup-work](clickup-work/SKILL.md) | Card batches for morning triage: bugs, requests, tasks to done, QA re-checks. |
