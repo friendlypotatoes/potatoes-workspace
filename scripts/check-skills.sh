@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Structural check for the skill library: every skills/<name>/ must have a SKILL.md
 # with a name and a description in its frontmatter, and the name must match the folder.
+# skills/README.md must list every folder and link only folders that exist.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 fail=0
@@ -12,6 +13,14 @@ for d in skills/*/; do
   head -8 "$f" | grep -q '^description: ' || { echo "FAIL $name: SKILL.md has no description in frontmatter"; fail=1; }
   declared=$(head -5 "$f" | sed -n 's/^name:[[:space:]]*"\{0,1\}\([^"]*\)"\{0,1\}[[:space:]]*$/\1/p' | head -1)
   [ "$declared" = "$name" ] || { echo "FAIL $name: name does not match the folder (declared: $declared)"; fail=1; }
+done
+# the README index must list every skill folder, and link only folders that exist
+for d in skills/*/; do
+  name=$(basename "$d")
+  grep -q "](${name}/SKILL.md)" skills/README.md || { echo "FAIL $name: not listed in skills/README.md"; fail=1; }
+done
+for linked in $(grep -o '](\([a-z0-9-]*\)/SKILL.md)' skills/README.md | sed 's/^](\(.*\)\/SKILL.md)$/\1/'); do
+  [ -d "skills/$linked" ] || { echo "FAIL skills/README.md lists $linked, but skills/$linked/ does not exist"; fail=1; }
 done
 [ "$fail" = 0 ] && echo "OK: $(ls -d skills/*/ | wc -l) skill(s) pass."
 exit $fail
