@@ -1,8 +1,9 @@
 # skills/ — the skill library
 
 Skills I created and use every day. Each folder is one skill: `SKILL.md` plus whatever references,
-scripts or templates it needs. Copy a folder into your agent's skills directory to use it
-(`~/.claude/skills/` for Claude Code, `~/.pi/agent/skills/` for pi).
+scripts or templates it needs. Install the library as a package:
+`pi install git:github.com/friendlypotatoes/potatoes-workspace`. For another harness, copy a folder into
+its skills directory (e.g. `~/.claude/skills/` for Claude Code).
 
 ## Daily loop (docs/FINDINGS.md, workflows 4–5)
 

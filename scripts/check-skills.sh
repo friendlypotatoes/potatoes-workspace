@@ -22,5 +22,10 @@ done
 for linked in $(grep -o '](\([a-z0-9-]*\)/SKILL.md)' skills/README.md | sed 's/^](\(.*\)\/SKILL.md)$/\1/'); do
   [ -d "skills/$linked" ] || { echo "FAIL skills/README.md lists $linked, but skills/$linked/ does not exist"; fail=1; }
 done
+# brand guard: this library stays general — no company or product name under skills/
+for hit in $(grep -rliE 'ohara|molca|savior|inafood|pqm|pkt|lnd-|lms-' skills/); do
+  m=$(grep -ioE 'ohara|molca|savior|inafood|pqm|pkt|lnd-|lms-' "$hit" | head -1 | tr '[:upper:]' '[:lower:]')
+  echo "FAIL $hit: names a brand ($m)"; fail=1
+done
 [ "$fail" = 0 ] && echo "OK: $(ls -d skills/*/ | wc -l) skill(s) pass."
 exit $fail
