@@ -7,7 +7,7 @@ description: End the work day. Save the session state, then queue 1 to 3 small m
 
 ## 1. Save state first
 
-Rewrite `~/.agent/STATE.md` (max 30 lines: where we are, last 3 decisions, open work top 3, do not do). Never write state to /tmp. The `handoff` skill does this.
+Rewrite `~/.agent/STATE.md` (max 30 lines: where we are, last 3 decisions, open work top 3, do not do) and the target project's own file `~/.agent/projects/<owner>/<repo>.md`, which carries the branch and sha the morning needs. Never write state to /tmp. The `handoff` skill does this.
 
 ## 2. Choose the queue (1 to 3 tasks)
 
@@ -26,7 +26,7 @@ Each card carries:
 - The branch: `integration/*`, or one branch per card off it.
 - "Do not touch" lines.
 
-Put the cards in one file under `~/.agent/night-queue/`, and list them in `~/.agent/STATE.md` "Open work" so the morning review knows what to expect.
+Put the cards in one file under `~/.agent/night-queue/`, and list them in the project's file under `active:` (plus `~/.agent/STATE.md` "Open work") so the morning review knows what to expect.
 
 ## 4. Launch
 
@@ -35,3 +35,29 @@ Start one background agent per card (background agent tasks, herdr tabs, or head
 ## 5. Report
 
 List what launched, what was dropped and why, and which proof commands the morning must check. The morning reviews diffs and evidence before anything merges. Nothing merges without the user reading the diff.
+
+## 6. Publish, when the morning happens on another machine
+
+Ask one question: **will the user work on a different machine tomorrow?** If yes, unpushed work is invisible — a local branch cannot be seen from the other machine
+at all, and the queue looks like it never ran. Publish before stopping, per card whose proof passes:
+
+```sh
+# the branch, so the other machine can fetch it (a branch push merges nothing)
+git -C <worktree> push -u origin <branch>
+
+# a DRAFT pull request: the diff, the proof output and the discussion live on the server,
+# so the morning needs no local branch to review it
+gh pr create --draft --base <base> --head <branch> --body "<card's finish line + the proof output>"
+
+# the state and the cards
+agent-state save          # stages, stamps the machine line, commits
+agent-state push
+```
+
+Record in the project file's `active:` row, per branch: the sha, the proof result, and the PR number. Then say what is now readable from the
+other machine, and what is not: run logs under `night-queue/out/` are gitignored and stay on this machine.
+
+Do not publish a card whose proof fails: leave it unpushed, say so, and let the morning decide. Draft pull requests and branch pushes are safe;
+merging is not, and never happens here.
+
+If the morning happens on this machine, skip this step and say so in the report.
