@@ -15,3 +15,6 @@ Sections:
 4. `## Do not do / already tried` — things tried and rejected, known-broken things.
 
 Rules: short plain lines. No secrets, tokens, passwords or credentials in this file. Never write it to /tmp.
+
+Final step: after the state file is written, commit it with `agent-state save` (stamps the machine line and
+commits; it does not push). Run `agent-state push` only when the user says they are leaving this machine.
