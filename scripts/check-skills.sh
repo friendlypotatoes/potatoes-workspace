@@ -27,5 +27,15 @@ for hit in $(grep -rliE 'ohara|molca|savior|inafood|pqm|pkt|lnd-|lms-' skills/);
   m=$(grep -ioE 'ohara|molca|savior|inafood|pqm|pkt|lnd-|lms-' "$hit" | head -1 | tr '[:upper:]' '[:lower:]')
   echo "FAIL $hit: names a brand ($m)"; fail=1
 done
+# description guard: a description over 1024 characters stops the skill loading, silently
+for f in skills/*/SKILL.md; do
+  len=$(grep -m1 '^description:' "$f" | awk '{ print length($0) - 13 }')
+  [ "${len:-0}" -gt 1024 ] && { echo "FAIL $f: description is ${len} characters, over the 1024 limit (the skill will not load)"; fail=1; }
+done
+# yaml guard: an unquoted ": " inside the description makes the frontmatter unparseable, so the skill never loads
+for f in skills/*/SKILL.md; do
+  n=$(grep -m1 '^description:' "$f" | grep -o ': ' | wc -l | tr -d ' ')
+  [ "${n:-0}" -gt 1 ] && { echo "FAIL $f: description contains an unquoted ': ' — the frontmatter will not parse and the skill never loads"; fail=1; }
+done
 [ "$fail" = 0 ] && echo "OK: $(ls -d skills/*/ | wc -l) skill(s) pass."
 exit $fail
