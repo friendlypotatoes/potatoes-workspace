@@ -50,9 +50,10 @@ They are candidates, not picks: no third-party measure, so the only evidence is 
 | Model (`model:` string) | Price | Context | Benchmark |
 |---|---|---|---|
 | `hy4-flash-free` | 0 | 1048k | none published |
-| `hungerg-free` | 0 | 1000k | none published |
 | `beam-free` | 0 | 1048k | none published |
 | `iceman-contributor-free` | 0 | 262k | none published |
+
+Providers: `hy4-flash-free` belongs to `opencode`; `beam-free` and `iceman-contributor-free` belong to `opencode-go`.
 
 Free means a shared pool: a `429` is load, not a verdict. Retry the same unit on a different free model before
 escalating, and never read a free model's silence as a pass.
@@ -70,7 +71,7 @@ Price a role by its shape rather than by the leaderboard:
 | advisor | one call, large input, small output | Its price is paid once, so a top-tier model costs less here than it feels. ~30k in + 2k out on the most expensive line here is under $1 |
 | reviewer | many turns, large cache, every diff re-read | Cache-read price decides more than input price: the flash lines sit at 0.003-0.015, the top tier at 0.2. That is a 60x on the same session length |
 | worker | many small jobs, output discarded unless the check passes | Cost per job matters, not quality per token: the reviewer re-runs everything. A free tier turns this role into $0 and the check stays the only gate |
-| escalation | one call, after two failures | The cheapest paid model that is a real step up. At 2.40 coding per dollar, the `mimo-v2.6-flash` line is the shape of that rung today |
+| escalation | one call, after two failures | None. A failed round goes back to the workers with the failing gate line, max 2 rounds, then the unit goes to the human. There is no stronger-model rung |
 
 What the table shows about the whole catalogue, as of the read date: the value curve flattens hard above about $0.26
 blended. `claude-haiku-5-5`, `mimo-v2.6-flash`, `gpt-6-luna` and `deepseek-v4.1-flash` all sit between 26 and 36 IQ

@@ -124,8 +124,9 @@ file that keeps moving. No wave starts while a unit of the last one is unfixed.
 5. Return the diff and the command output, nothing else. No summary of intent.
 ```
 
-The model is not part of the brief. It goes in the spawn call (`model: "opencode-go/hy4-flash-free"`), because a brief
-is prose and a model is a decision.
+The model is not part of the brief. It goes in the spawn call (`model: "opencode-go/hy4-flash"`), because a brief
+is prose and a model is a decision. Free ids (`hy4-flash-free`, `mimo-v2.6-flash-free`, `deepseek-v4.1-flash-free`)
+belong to provider `opencode`; `opencode-go`'s only free ids are `beam-free` and `iceman-contributor-free`.
 
 The reviewer re-splits a unit that outgrew itself; it never widens one mid-wave.
 
