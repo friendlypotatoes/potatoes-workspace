@@ -50,10 +50,13 @@ They are candidates, not picks: no third-party measure, so the only evidence is 
 | Model (`model:` string) | Price | Context | Benchmark |
 |---|---|---|---|
 | `hy4-flash-free` | 0 | 1048k | none published |
+| `mimo-v2.6-flash-free` | 0 | 1048k | none published |
+| `deepseek-v4.1-flash-free` | 0 | 1048k | none published |
 | `beam-free` | 0 | 1048k | none published |
 | `iceman-contributor-free` | 0 | 262k | none published |
 
-Providers: `hy4-flash-free` belongs to `opencode`; `beam-free` and `iceman-contributor-free` belong to `opencode-go`.
+Providers: the three `-free` ids above belong to `opencode`; `beam-free` and
+`iceman-contributor-free` belong to `opencode-go`. The paid `hy4-flash` is `opencode-go`.
 
 Free means a shared pool: a `429` is load, not a verdict. Retry the same unit on a different free model before
 escalating, and never read a free model's silence as a pass.

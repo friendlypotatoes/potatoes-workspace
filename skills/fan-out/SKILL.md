@@ -91,7 +91,7 @@ last wave. A third round means the plan was wrong, and the plan goes back to the
 
 | Unit | Aim (one line) | Files it may touch | The check that proves it | Model | Wave | Owner role |
 |---|---|---|---|---|---|---|
-| u2 | Reject an empty CSV header | `src/import/csv.ts`, `csv.test.ts` | `bun test csv` | `hy4-flash-free` | 1 | implementor |
+| u2 | Reject an empty CSV header | `src/import/csv.ts`, `csv.test.ts` | `bun test csv` | `opencode-go/hy4-flash` | 1 | implementor |
 
 | Rule | Why |
 |---|---|
@@ -143,7 +143,7 @@ The reviewer re-splits a unit that outgrew itself; it never widens one mid-wave.
 
 | Unit | Model | The command | Its result line | Diff |
 |---|---|---|---|---|
-| u2 | `hy4-flash-free` | `bun test csv` | `1 pass, 0 fail` | `src/import/csv.ts:120` |
+| u2 | `opencode-go/hy4-flash` | `bun test csv` | `1 pass, 0 fail` | `src/import/csv.ts:120` |
 
 The report is four blocks: what landed (the proof table), what is blocked (each with its one question), what was
 rejected from the advisor and why, and what was not run. Name the commands so an auditor can re-run them; a row
