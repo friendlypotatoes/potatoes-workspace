@@ -1,0 +1,41 @@
+---
+name: sdlc-implement
+description: Run an approved plan to a pull request, in waves when it is wide. The procedure is ~/.agent/flow/implement.md; this skill is the trigger and it requires a plan that passes ~/.agent/bin/plan-check. Use when the user says "fan it out", "run it in parallel", "split this across agents", "work the wave", "use workers for this", or hands over an approved plan. It stops at the PR — it does not plan, design, deploy or close out.
+---
+
+# sdlc-implement
+
+Reads: `docs/plans/<slug>.md` (approved) · `~/.agent/flow/implement.md` · `~/.agent/models.md` ·
+`~/.pi/agent/AGENTS.md`
+Writes: a branch and a PR. Never the plan.
+Then: stop. Do not deploy, do not close out. Say "next: sdlc-deploy or sdlc-maintain, if you want it".
+
+## Preconditions
+
+1. `~/.agent/bin/plan-check <plan>` exits 0. No approved plan, no dispatch — the plan phase owns that work.
+2. Units are disjoint and each gate has been seen red. `plan-check` enforces the first; read the plan for the
+   second.
+
+## Repo-specific rules
+
+- **A Claude seat gets a self-contained brief.** A Claude Code tab cannot read these skills, so its brief carries
+  the task, the files, the proof table and what to answer.
+- **The brief template** is `~/.agent/templates/worker-brief.md`.
+- **Reaching the advisor and reviewer tabs** is `herdr-protocol.md` beside this file: `hc` commands, tab names,
+  how to wait.
+- **The fan-out contract** — disjoint file sets, waves of 3–5, serial merge, the auditor re-running each wave's
+  gates — is `docs/FINDINGS.md` workflow 3. The flow file implements it; this file does not restate it.
+
+## Merge
+
+The plan's `Merge:` field decides.
+
+- `Merge: human` (default): fill the AC checklist, hand the PR back, stop.
+- `Merge: reviewer if every AC is proven`: the reviewer seat re-runs every gate itself and pastes the transcript,
+  then merges only if nothing is unproven and the diff stayed inside the plan's file sets.
+
+## Never
+
+- Dispatch without a plan that passes `plan-check`.
+- Merge when the plan says `Merge: human`.
+- Widen scope in a unit, or dispatch two units that share a file.
