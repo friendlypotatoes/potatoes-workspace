@@ -22,7 +22,8 @@ Then: stop. Do not design, do not dispatch. Say "next: sdlc-design (optional) or
 3. **`Gates:`** — the command that must fail now and pass later, with its expected result line. Run it once and
    record the red line.
 4. **`Acceptance:`** — observable outcomes, each with a `proof:`: a unit gate, `human — <where>`, or
-   `not verified — <why>`. The last two block merge unless the plan carries a waiver.
+   `not verified — <why>`. The last two block merge unless the plan carries a waiver, and **a waiver is
+   the human's word, never yours** — leave `Waivers: none`, keep the warning, and ask for it by name.
 
 ## Exit gate
 
@@ -34,3 +35,5 @@ running out with no objection. Only then does anything dispatch.
 - No code, no branch, no PR, no dispatch.
 - Never put steps, sources, seat lists or model names in the plan.
 - Never edit an approved plan. A correction is `<slug>-v2.md` with `Superseded by` on the old one.
+- Never grant a waiver on the human's behalf, and never leave the plan uncommitted on a branch you did not
+  create: an uncommitted plan on someone else's branch is a draft that vanishes with the next checkout.
