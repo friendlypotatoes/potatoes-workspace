@@ -1,7 +1,7 @@
 # Rules for agents in this repo
 
 These come from [docs/FINDINGS.md](docs/FINDINGS.md). They are human-curated; do not rewrite them on
-your own.
+your own. This is the single source: `AGENTS.md` is a symlink to this file.
 
 1. **State probe before the first edit.** Read `STATE.md` if it exists and answer three questions
    out loud: what branch am I on, what were the last 3 decisions, what is the top open task. If
@@ -23,3 +23,6 @@ your own.
 7. **Keep the hedges.** Do not add a cause, a frequency or a certainty that the source did not
    state. docs/FINDINGS.md's claims are directional where it says so.
 8. **Stay in scope.** Change only what the task needs. List other problems you see; do not fix them.
+9. **Claude seats get self-contained briefs.** A Claude Code tab (advisor, reviewer) cannot read
+   this repo's skills. Its brief must carry everything it needs: the task, the files, the proof
+   table, and what to answer. Never send it "see the fan-out skill".

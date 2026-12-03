@@ -91,7 +91,7 @@ last wave. A third round means the plan was wrong, and the plan goes back to the
 
 | Unit | Aim (one line) | Files it may touch | The check that proves it | Model | Wave | Owner role |
 |---|---|---|---|---|---|---|
-| u2 | Reject an empty CSV header | `src/import/csv.ts`, `csv.test.ts` | `bun test csv` | `hy4-flash-free` | 1 | implementor |
+| u2 | Reject an empty CSV header | `src/import/csv.ts`, `csv.test.ts` | `bun test csv` | `opencode-go/hy4-flash` | 1 | implementor |
 
 | Rule | Why |
 |---|---|
@@ -124,8 +124,9 @@ file that keeps moving. No wave starts while a unit of the last one is unfixed.
 5. Return the diff and the command output, nothing else. No summary of intent.
 ```
 
-The model is not part of the brief. It goes in the spawn call (`model: "opencode-go/hy4-flash-free"`), because a brief
-is prose and a model is a decision.
+The model is not part of the brief. It goes in the spawn call (`model: "opencode-go/hy4-flash"`), because a brief
+is prose and a model is a decision. Free ids (`hy4-flash-free`, `mimo-v2.6-flash-free`, `deepseek-v4.1-flash-free`)
+belong to provider `opencode`; `opencode-go`'s only free ids are `beam-free` and `iceman-contributor-free`.
 
 The reviewer re-splits a unit that outgrew itself; it never widens one mid-wave.
 
@@ -142,7 +143,7 @@ The reviewer re-splits a unit that outgrew itself; it never widens one mid-wave.
 
 | Unit | Model | The command | Its result line | Diff |
 |---|---|---|---|---|
-| u2 | `hy4-flash-free` | `bun test csv` | `1 pass, 0 fail` | `src/import/csv.ts:120` |
+| u2 | `opencode-go/hy4-flash` | `bun test csv` | `1 pass, 0 fail` | `src/import/csv.ts:120` |
 
 The report is four blocks: what landed (the proof table), what is blocked (each with its one question), what was
 rejected from the advisor and why, and what was not run. Name the commands so an auditor can re-run them; a row
