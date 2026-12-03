@@ -33,6 +33,8 @@ The plan's `Merge:` field decides.
 - `Merge: human` (default): fill the AC checklist, hand the PR back, stop.
 - `Merge: reviewer if every AC is proven`: the reviewer seat re-runs every gate itself and pastes the transcript,
   then merges only if nothing is unproven and the diff stayed inside the plan's file sets.
+- `Merge: reviewer` is on probation: keep plans at `human` until five reviewer transcripts have caught something
+  the human missed. `plan-check` warns while it is granted.
 
 ## Never
 
