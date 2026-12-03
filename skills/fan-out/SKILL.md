@@ -21,6 +21,8 @@ first brief. Models, seats and prices are **`~/.agent/models.md`**; the plan sch
 - **A Claude seat gets a self-contained brief.** A Claude Code tab cannot read this repo's skills, so its
   brief carries the task, the files, the proof table and what to answer. Never "see the fan-out skill".
 - **The brief template** is `~/.agent/templates/worker-brief.md`. Five parts, nothing else.
+- **Reaching the advisor and reviewer tabs** is `herdr-protocol.md` beside this file: `hc` commands, tab
+  names, and how to wait. A dispatch that cannot reach its seats is not a dispatch.
 - **The reviewer reads gate lines and diffs**, never a worker's summary of them, and pastes the transcript.
 - **The fan-out contract** — disjoint file sets, waves of 3–5, serial merge, the auditor re-running after
   each wave — is `docs/FINDINGS.md` workflow 3. The implement flow implements it; this file does not restate
