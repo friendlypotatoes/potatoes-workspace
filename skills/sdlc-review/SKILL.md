@@ -22,7 +22,11 @@ Then: stop. Hand the PR back, or merge if the plan grants it and every condition
 3. Read the diff three ways, one pass each: correctness, safety (data, secrets, rollback), load (10× sizes).
 4. Confirm the diff stays inside the plan's file sets.
 5. Ask whether the gate can fail: revert the fix in your head, or by hand. If it would still pass, refuse.
-6. Write the verdict with `Role: reviewer` as line one, then append the log line.
+6. **Post it, then tell the main tab** — both pre-approved, neither is a merge:
+   `gh pr review <n> --comment --body-file /tmp/review-<n>.md`, then `hc ls --json`, match
+   `where = "<repo> / Main Session"`, and `hc send <addr> "REVIEW-<n>: <verdict>. Read the review comment."`
+   Then `plan-check --log <plan> review verdict "<verdict>"`. A verdict that is not in the PR did not
+   happen, and never wait for permission to post a comment.
 
 ## Merge
 
@@ -35,3 +39,4 @@ When unsure, hand back.
 - Never fix, commit or push. A defect is a report.
 - Never merge on the worker's word alone, and never merge unproven or unwaived ACs.
 - Never review a plan instead of a PR. Plan approval is the human's act.
+- Never answer only in the tab. Post the comment, then hand the tab a one-line marker.
