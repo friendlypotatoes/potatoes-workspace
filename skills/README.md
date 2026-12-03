@@ -21,7 +21,11 @@ its skills directory (e.g. `~/.claude/skills/` for Claude Code).
 | [architecture-evaluation-atam](architecture-evaluation-atam/SKILL.md) | Grills a design, plan or flow with ATAM vocabulary and produces the verdict report. |
 | [verdict-triage](verdict-triage/SKILL.md) | Turn an evaluation's verdict into findings, decisions, tests and next actions. |
 | [ambiguous-sweep](ambiguous-sweep/SKILL.md) | Finds the spots where two careful readers can both be right, and the smallest change that settles each. |
-| [fan-out](fan-out/SKILL.md) | A long pile of work: advisor (a herdr tab over `hc`), one reviewer, waves of workers, four approval gates, and a PR round that ends in SHIP or NOT SHIP. |
+| [sdlc-plan](sdlc-plan/SKILL.md) | Write the plan artifact: frozen intent, disjoint units, gates seen red, acceptance criteria with proofs. Validated by `plan-check`. |
+| [sdlc-design](sdlc-design/SKILL.md) | Optional: options, decision and risks before implementing. Grilled once with `architecture-evaluation-atam`. |
+| [sdlc-implement](sdlc-implement/SKILL.md) | Run an approved plan to a PR, in waves when it is wide. The dispatch trigger; the procedure is `~/.agent/flow/implement.md`. |
+| [sdlc-deploy](sdlc-deploy/SKILL.md) | Window, pinned dump, rollback name, image actually live, cold-start restore, the business number. Humans hold the hands. |
+| [sdlc-maintain](sdlc-maintain/SKILL.md) | Close out: audit the ACs, file what was learned into its one owner, move the plan to `done/`, regenerate the index. |
 | [clickup-work](clickup-work/SKILL.md) | Card batches for morning triage: bugs, requests, tasks to done, QA re-checks. |
 | [docs-sync](docs-sync/SKILL.md) | Moves what was learned in findings, chats and comments into the doc under `docs/` that owns it. |
 

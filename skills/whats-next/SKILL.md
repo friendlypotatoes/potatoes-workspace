@@ -17,8 +17,7 @@ time it was read.
 |---|---|---|
 | Working tree and branches | `git status --short`, `git log --oneline -15`, `git branch -vv` | Not a repo: say so, skip the git rows |
 | Open pull requests and their checks | `gh pr list` when `gh` exists (see below), else `git log --all`, the PR branch, or the user | One line: "PR state unavailable, no `gh`" |
-| Open issues | The ClickUp tool, or the user's paste | One line: "issue state unavailable" |
-| ClickUp cards | `clickup_filter_tasks` for `to do`, `progress`, `in qa` (`clickup-work` for the queries) | No auth: write it, continue |
+| Open issues | The repo's issue list when it has one, else only what the user pastes | One line: "issue state unavailable" |
 | Session state | `~/.agent/STATE.md`: branch, last 3 decisions, top open task | Absent: say so and continue |
 | Project backlog | The project's `TODOS.md` "Next" | Absent: the docs questions row covers it |
 | Open questions | The project's `docs/` open questions file | Absent: say which file was looked for |
@@ -93,7 +92,11 @@ Nothing starts before the user picks. Report first, then stop.
 
 | The user picks | Then |
 |---|---|
-| A pile of 5 or more items, or a job longer than one session | `fan-out` |
+| Something to plan | `sdlc-plan` |
+| A plan to run to a PR, in waves when it is wide | `sdlc-implement` |
+| A design question before implementing | `sdlc-design` |
+| Shipped code to deploy | `sdlc-deploy` |
+| Shipped work to close out | `sdlc-maintain` |
 | A ClickUp card, to plan or to fix | `clickup-work` |
 | An evening queue | `overnight-queue` |
 | A design question that needs a verdict | `architecture-evaluation-atam` |
@@ -102,6 +105,7 @@ Nothing starts before the user picks. Report first, then stop.
 ## Rules
 
 - This skill reads only. It starts no work and writes no file.
+- ClickUp is never read here. The user brings cards when they want them in the picture.
 - A weight is a judgement. The reason column is what makes it reviewable, not the number.
 - An item that reappears in three consecutive runs with no action is either misweighted or should be dropped. Say
   which, out loud, in the third run.
