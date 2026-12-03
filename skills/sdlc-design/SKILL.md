@@ -1,6 +1,6 @@
 ---
 name: sdlc-design
-description: Turn an approved plan into a design doc — the options, the decision, and the risks with the scenarios that would expose them. Optional: skip it when the plan sets Type chore or refactor, or says Design is not required. The procedure is ~/.agent/flow/design.md and the output is docs/design/<slug>.md. Use when the user says "design this", "how should this work", "what are the options", "what could break", or "grill this plan".
+description: Turn an approved plan into a design doc — the options, the decision, and the risks with the scenarios that would expose them. Optional — skip it when the plan sets Type chore or refactor, or says Design is not required. The procedure is ~/.agent/flow/design.md and the output is docs/design/<slug>.md. Use when the user says "design this", "how should this work", "what are the options", "what could break", or "grill this plan".
 ---
 
 # sdlc-design
