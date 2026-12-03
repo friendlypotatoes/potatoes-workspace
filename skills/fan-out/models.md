@@ -36,6 +36,10 @@ Cache read prices, which decide the cost of a long reviewer session: `mimo-v2.6-
 0.003, `mimo-v2.6-pro` 0.0036, `claude-haiku-5-5` and `gpt-6-luna` 0.01, `minimax-m3.1-flash` 0.015, `glm-5.3-flash`
 0.03, `kimi-k3.1-pro` 0.2.
 
+These are model-card figures and understate the real bill. Measured on one 2,140-request main session: 396.6M cache
+reads cost $4.54, i.e. about **0.0115/M for `deepseek-v4.1-flash` — 3.8x the 0.003 above**. So the lever is context
+size, not the per-token price: a session carried at 200k pays twice a session carried at 100k, on every turn.
+
 ## No intelligence index published
 
 Priced models with no Artificial Analysis entry on 28 Nov 2026 — real, listed, unbounded: `muse-spark-1.2-contributor`
