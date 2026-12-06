@@ -30,7 +30,7 @@ Put the cards in one file under `~/.agent/night-queue/`, and list them in the pr
 
 ## 4. Launch
 
-Start one background agent per card (background agent tasks, herdr tabs, or headless runs). Settings for every night agent: the cheap model, a cap of 40 tool calls per task, and this guardrail line in its prompt: "Work only the card. Do not push to `main`, do not touch servers, do not merge. Stop and report when the proof command passes, or after 3 failed attempts."
+Start one background agent per card (background agent tasks, herdr tabs, or headless runs). Settings for every night agent: the **Worker** row of `~/.agent/models.md` — `opencode-go/hy4-flash` — passed explicitly as `model:` to the Agent tool, never left to the default and never the reviewer's seat; a cap of 40 tool calls per task, and this guardrail line in its prompt: "Work only the card. Do not push to `main`, do not touch servers, do not merge. Stop and report when the proof command passes, or after 3 failed attempts."
 
 ## 5. Report
 
