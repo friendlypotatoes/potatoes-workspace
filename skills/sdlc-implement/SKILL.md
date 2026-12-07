@@ -9,8 +9,8 @@ Reads: `docs/plans/<slug>.md` (approved) · `~/.agent/flow/implement.md` · `~/.
 `~/.pi/agent/AGENTS.md`
 Writes: a branch and a PR. Never the plan.
 Then: hand the PR to the reviewer tab yourself (`templates/reviewer-brief.md` -> `/tmp/review-<n>.md`, then
-`hc ls --json`, `hc put`, `hc send "REVIEW-<n>: read the brief and post your verdict on PR #<n>"`), mark the
-PR ready once every AC is proven, and stop. Do not deploy, do not close out. Say "next: sdlc-deploy or
+`hc ls --json`, `hc put`, `hc send "REVIEW-<n>: read the brief and post your verdict on PR #<n>"`) and stop.
+The PR opens ready for review, never as a draft, with the AC ledger in its body. Do not deploy, do not close out. Say "next: sdlc-deploy or
 sdlc-maintain, if you want it".
 
 ## Preconditions
