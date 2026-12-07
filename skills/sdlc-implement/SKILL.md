@@ -8,7 +8,10 @@ description: Run an approved plan to a pull request, in waves when it is wide. T
 Reads: `docs/plans/<slug>.md` (approved) · `~/.agent/flow/implement.md` · `~/.agent/models.md` ·
 `~/.pi/agent/AGENTS.md`
 Writes: a branch and a PR. Never the plan.
-Then: stop. Do not deploy, do not close out. Say "next: sdlc-deploy or sdlc-maintain, if you want it".
+Then: hand the PR to the reviewer tab yourself (`templates/reviewer-brief.md` -> `/tmp/review-<n>.md`, then
+`hc ls --json`, `hc put`, `hc send "REVIEW-<n>: read the brief and post your verdict on PR #<n>"`), mark the
+PR ready once every AC is proven, and stop. Do not deploy, do not close out. Say "next: sdlc-deploy or
+sdlc-maintain, if you want it".
 
 ## Preconditions
 
@@ -41,3 +44,4 @@ The plan's `Merge:` field decides.
 - Dispatch without a plan that passes `plan-check`.
 - Merge when the plan says `Merge: human`.
 - Widen scope in a unit, or dispatch two units that share a file.
+- Leave a PR with nobody told about it. No reviewer tab: say so and leave the brief, never spawn one.
