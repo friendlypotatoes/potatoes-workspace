@@ -11,6 +11,8 @@ Then: stop. Hand the PR back, or merge if the plan grants it and every condition
 
 ## Preconditions
 
+- The **Reviewer seat** in `~/.agent/models.md` (`claude-haiku-5-5`, then `gpt-6-luna`) — the one row that is never
+  a worker: it reads and refuses, it does not build.
 - A PR, a plan with `Status: approved`, and a model family different from the code's — same family is a
   recompute, not a review. Say so and hand back.
 - Read-only. No commit, no push, no fix, no tidy.
