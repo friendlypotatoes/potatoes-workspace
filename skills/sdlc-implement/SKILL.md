@@ -28,8 +28,7 @@ sdlc-maintain, if you want it".
 - **The brief template** is `~/.agent/templates/worker-brief.md`.
 - **Reaching the advisor and reviewer tabs** is `herdr-protocol.md` beside this file: `hc` commands, tab names,
   how to wait.
-- **The fan-out contract** — disjoint file sets, waves of 3–5 and never fewer than 3 (a job that cannot fill
-  three units is not a wave: split it or do it in the main session), serial merge, the auditor re-running each wave's
+- **The fan-out contract** — disjoint file sets, waves of 3–5, serial merge, the auditor re-running each wave's
   gates — is `docs/FINDINGS.md` workflow 3. The flow file implements it; this file does not restate it.
 
 ## Merge
