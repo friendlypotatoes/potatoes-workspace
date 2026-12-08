@@ -21,9 +21,14 @@ Then: stop. Hand the PR back, or merge if the plan grants it and every condition
 
 1. Re-run each unit gate on the PR head. Paste the result line, not a summary.
 2. Judge every AC as proven, `human`, or `not verified — reason`. Claimed is not proven.
-3. Read the diff three ways, one pass each: correctness, safety (data, secrets, rollback), load (10× sizes).
+3. Read the diff three ways — correctness, safety (data, secrets, rollback), load (10× sizes). **On a wide diff
+   (>300 lines, >10 files, or a file over 1,000 lines) fan the three lenses out to read-only sub-agents** (the
+   Explore row); their findings are leads you verify yourself, and you alone sign the verdict.
 4. Confirm the diff stays inside the plan's file sets.
 5. Ask whether the gate can fail: revert the fix in your head, or by hand. If it would still pass, refuse.
+5b. Tier the verdict — `SHIP`, `SHIP with nits` (wording only: fix and merge, no new round), `NOT SHIP` (the
+   gate lies, an AC is unproven or unapproved, data or a rollback is at risk, a contract broke), or `STOP`.
+   From round 2 you verify round 1's findings and look for regressions, nothing else.
 6. **Post it, then tell the main tab** — both pre-approved, neither is a merge:
    `gh pr review <n> --comment --body-file /tmp/review-<n>.md`, then `hc ls --json`, match
    `where = "<repo> / Main Session"`, and `hc send <addr> "REVIEW-<n>: <verdict>. Read the review comment."`
