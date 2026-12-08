@@ -11,7 +11,8 @@ Writes: a branch and a PR. Never the plan.
 Then: hand the PR to the reviewer tab yourself (`templates/reviewer-brief.md` -> `/tmp/review-<n>.md`, then
 `hc ls --json`, `hc put`, `hc send "REVIEW-<n>: read the brief and post your verdict on PR #<n>"`) and stop.
 The PR opens ready for review, never as a draft, with the AC ledger in its body. A UI unit proves itself with a
-before/after pair on the same route and viewport, attached to the PR — no browser, no tick. Do not deploy, do not close out. Say "next: sdlc-deploy or
+before/after pair on the same route and viewport, attached to the PR: `browse navigate`, `browse emulate`,
+`browse screenshot`, `browse screenshot_diff` — no pair, no tick. Do not deploy, do not close out. Say "next: sdlc-deploy or
 sdlc-maintain, if you want it".
 
 ## Preconditions
