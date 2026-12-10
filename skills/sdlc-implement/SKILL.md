@@ -28,6 +28,9 @@ sdlc-maintain, if you want it".
 - **The brief template** is `~/.agent/templates/worker-brief.md`.
 - **Reaching the advisor and reviewer tabs** is `herdr-protocol.md` beside this file: `hc` commands, tab names,
   how to wait.
+- **The main session is a foreman**: it writes the plan, hands out units, and reads **gate lines**. It does not
+  implement and does not read diffs — the Verifier seat (`hy4-flash`) re-runs every gate and returns the
+  lines. A main session that edits code is the step failing, not diligence (`flow/implement.md` step 5).
 - **The fan-out contract** — disjoint file sets, waves of 3–5 (surgery never below 3 workers; port, shallow fix
   and tests 1–2 by scope), serial merge, the auditor re-running each wave's
   gates — is `docs/FINDINGS.md` workflow 3. The flow file implements it; this file does not restate it.
