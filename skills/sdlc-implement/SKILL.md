@@ -1,6 +1,6 @@
 ---
 name: sdlc-implement
-description: Run an approved plan to a pull request, in waves when it is wide. The procedure is ~/.agent/flow/implement.md; this skill is the trigger and it requires a plan that passes ~/.agent/bin/plan-check. Use when the user says "fan it out", "run it in parallel", "split this across agents", "work the wave", "use workers for this", or hands over an approved plan. It stops at the PR — it does not plan, design, deploy or close out.
+description: Run an approved plan to a pull request, in waves when it is wide. The procedure is ~/.agent/flow/implement.md; this skill is the trigger and it requires a plan that passes ~/.agent/bin/plan-check. Use when the user says "fan it out", "run it in parallel", "split this across agents", "work the wave", "use workers for this", hands over an approved plan, or brings back a reviewer's findings to fix. It stops at the PR — it does not plan, design, deploy or close out.
 ---
 
 # sdlc-implement
@@ -28,6 +28,9 @@ sdlc-maintain, if you want it".
 - **The brief template** is `~/.agent/templates/worker-brief.md`.
 - **Reaching the advisor and reviewer tabs** is `herdr-protocol.md` beside this file: `hc` commands, tab names,
   how to wait.
+- **A reviewer's verdict is a second dispatch, not a conversation**: each finding re-enters as a unit
+  (files, a gate that fails if the fix is reverted, a worker). The main session does not fix findings
+  itself; only a `SHIP with nits` wording nit is edited inline.
 - **The main session is a foreman**: it writes the plan, hands out units, and reads **gate lines**. It does not
   implement and does not read diffs — the Verifier seat (`hy4-flash`) re-runs every gate and returns the
   lines. A main session that edits code is the step failing, not diligence (`flow/implement.md` step 5).
