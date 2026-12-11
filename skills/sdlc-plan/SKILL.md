@@ -9,7 +9,7 @@ Reads: the ask or card · `~/.agent/templates/plan.md` · `~/.agent/models.md` �
 it touches · `~/.pi/agent/AGENTS.md`
 Writes: `docs/plans/<yyyy-mm-dd>-<slug>.md` and its `.log.md`, committed on a `chore/plan-<slug>` branch in the
 repo the work lives in. Date first: `ls` is an index too.
-Then: stop. Do not design, do not dispatch. Say "next: sdlc-design (optional) or sdlc-implement, if you want it".
+Then: stop. Do not design, do not dispatch. Say "next: sdlc-grill (optional, before approval), sdlc-design (optional) or sdlc-implement, if you want it".
 
 ## Preconditions
 

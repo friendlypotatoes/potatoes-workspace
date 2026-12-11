@@ -22,6 +22,7 @@ its skills directory (e.g. `~/.claude/skills/` for Claude Code).
 | [verdict-triage](verdict-triage/SKILL.md) | Turn an evaluation's verdict into findings, decisions, tests and next actions. |
 | [ambiguous-sweep](ambiguous-sweep/SKILL.md) | Finds the spots where two careful readers can both be right, and the smallest change that settles each. |
 | [sdlc-plan](sdlc-plan/SKILL.md) | Write the plan artifact: frozen intent, disjoint units, gates seen red, acceptance criteria with proofs. Validated by `plan-check`. |
+| [sdlc-grill](sdlc-grill/SKILL.md) | One read-only pass over a plan before approval or dispatch: scope, units, gates, ACs, kinds, risks, unknowns. Verdict in the plan log, never an edit. |
 | [sdlc-design](sdlc-design/SKILL.md) | Optional: options, decision and risks before implementing. Grilled once with `architecture-evaluation-atam`. |
 | [sdlc-implement](sdlc-implement/SKILL.md) | Run an approved plan to a PR, in waves when it is wide. The dispatch trigger; the procedure is `~/.agent/flow/implement.md`. |
 | [sdlc-deploy](sdlc-deploy/SKILL.md) | Window, pinned dump, rollback name, image actually live, cold-start restore, the business number. Humans hold the hands. |
