@@ -25,6 +25,9 @@ Then: stop. Do not design, do not dispatch. Say "next: sdlc-design (optional) or
 4. **`Acceptance:`** — observable outcomes, each with a `proof:`: a unit gate, `human — <where>`, or
    `not verified — <why>`. The last two block merge unless the plan carries a waiver, and **a waiver is
    the human's word, never yours** — leave `Waivers: none`, keep the warning, and ask for it by name.
+   An AC is what **this PR** proves: the diff and its gates. A staging install, a credential, a
+   restart, a node, someone's click — those are deploy steps in `<plan>.deploy.md`, and `plan-check`
+   errors on them here, because a merge must not depend on hands that are not the PR's.
 
 ## Exit gate
 
