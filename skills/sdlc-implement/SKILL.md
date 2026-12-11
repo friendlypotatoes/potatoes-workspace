@@ -29,7 +29,9 @@ sdlc-maintain, if you want it".
 - **Reaching the advisor and reviewer tabs** is `herdr-protocol.md` beside this file: `hc` commands, tab names,
   how to wait.
 - **Route each unit by its kind before sizing it** (`whats-next` step 7 tags every row): only `code` becomes a
-  unit with a worker and a gate. `deploy` → `flow/deploy.md` + a `<plan>.deploy.md`, human hands. `decision` → the
+  unit with a worker and a gate, and so does `housekeeping` (litter, a stale `STATE.md`, a lying doc) — it is a unit
+  in the **same** plan, usually done by the session, gated by a count that goes to zero. It is never a side channel:
+  work done off the plan is work nobody approved and nothing proves. `deploy` → `flow/deploy.md` + a `<plan>.deploy.md`, human hands. `decision` → the
   human's word or one advisor call, in the log. `message` → written in the session, read by the human before it is
   sent. `custody` → a named person signs; an agent that "prepares" it has done nothing. A plan that arrives with a
   deploy act as a unit is a plan defect: send it back, do not dispatch a worker at something no diff can close.

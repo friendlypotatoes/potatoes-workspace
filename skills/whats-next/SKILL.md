@@ -86,6 +86,8 @@ Every row carries its **kind**, because the kind decides where the work goes and
 | Kind | What it means | Where it goes |
 |---|---|---|
 | `code` | a diff plus a command that fails now and passes after | a plan's unit — the only kind that may |
+| `housekeeping` | litter, a stale state file, a doc that lies — in the repo, no behaviour | a unit in the **same**
+  plan; its gate is a count that goes to zero |
 | `deploy` | a promote, a tag, a release run, an env change, an install | `flow/deploy.md`, a `<plan>.deploy.md` |
 | `decision` | the user's own call, or a seat's verdict | the user, or the advisor seat |
 | `message` | a reply on a PR, an issue, a card | done in the session, no plan |
@@ -100,7 +102,7 @@ Rules for this table, and they are the point of it:
 
 - **A `code` row's check is a command.** If the check is "a tag exists", "a release run is green", "staging answers
   200", "the file is on your PC", "two signatures are dated" — the row is not `code`, whatever it looks like.
-- **A plan may only be built from `code` rows.** Deploy acts are not units: they cannot be checked before the merge
+- **A plan may only be built from `code` and `housekeeping` rows** — and both go in the *same* plan. Deploy acts are not units: they cannot be checked before the merge
   they follow, so an approval gate on them is a gate on a decision already taken.
 - **Name the hands each non-code row needs.** "you (router)", "you + CTO", "after lnd#111" is honest and belongs
   here — it is why the row is not work an agent can carry.
