@@ -28,6 +28,15 @@ sdlc-maintain, if you want it".
 - **The brief template** is `~/.agent/templates/worker-brief.md`.
 - **Reaching the advisor and reviewer tabs** is `herdr-protocol.md` beside this file: `hc` commands, tab names,
   how to wait.
+- **Route each unit by its kind before sizing it** (`whats-next` step 7 tags every row): only `code` becomes a
+  unit with a worker and a gate. `deploy` → `flow/deploy.md` + a `<plan>.deploy.md`, human hands. `decision` → the
+  human's word or one advisor call, in the log. `message` → written in the session, read by the human before it is
+  sent. `custody` → a named person signs; an agent that "prepares" it has done nothing. A plan that arrives with a
+  deploy act as a unit is a plan defect: send it back, do not dispatch a worker at something no diff can close.
+- **State after every unit that lands.** Three lines, one per surface, before the next dispatch: the plan's log
+  (`plan-check --log <plan> implement done u<n> "<gate line>"`), `~/.agent/STATE.md`'s *Where we are* and
+  *Last 3 decisions* edited in place (max 30 lines), and the PR body's AC box ticked with `covered:` / `not
+  covered:`. A unit with no log line is indistinguishable from one that never ran.
 - **A reviewer's verdict is a second dispatch, not a conversation**: each finding re-enters as a unit
   (files, a gate that fails if the fix is reverted, a worker). The main session does not fix findings
   itself; only a `SHIP with nits` wording nit is edited inline.
