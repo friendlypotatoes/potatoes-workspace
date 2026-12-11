@@ -1,6 +1,6 @@
 ---
 name: whats-next
-description: Answer "where does everything stand, and what do I do next?" in one read. It gathers the live state of the project (working tree, open pull requests and issues, ClickUp cards, the state file, the TODOS "Next", open docs questions, recent failures, the user's own asks), merges items that describe the same thing, gives every open item a weight with the arithmetic visible, sorts them into P0-P3, drops what is already done, and turns the top of the list into a plan the user approves before anything starts. Use when the user says "what's next", "where do we stand", "where does everything stand", "what is the state of things", "what should I do next", "status of everything", "give me the picture", "what is left", "what is on fire", "triage the backlog", "what do I do this week", "I am back after a week, what happened", or asks what to work on now without naming a single task — even when they do not name this skill.
+description: Answer "where does everything stand, and what do I do next?" in one read. It gathers the live state of the project (working tree, open pull requests and issues, ClickUp cards, the state file, the TODOS "Next", open docs questions, recent failures, the user's own asks), merges items that describe the same thing, gives every open item a weight with the arithmetic visible, sorts them into P0-P3, drops what is already done, and asks the user how wide the next plan should be before anything starts. The list is not a set of plans: the user says which items the plan covers and one plan covers exactly those. Use when the user says "what's next", "where do we stand", "where does everything stand", "what is the state of things", "what should I do next", "status of everything", "give me the picture", "what is left", "what is on fire", "triage the backlog", "what do I do this week", "I am back after a week, what happened", or asks what to work on now without naming a single task — even when they do not name this skill.
 ---
 
 # whats-next: the state, the weight, the next thing
@@ -86,9 +86,18 @@ The top 5 in dependency order, not weight order. Say so, and say what reordering
 
 Then what to drop, and why (already done, misweighted, or not this user's call).
 
-## Step 8. The approval gate and the routing
+## Step 8. The width, then the approval gate and the routing
 
 Nothing starts before the user picks. Report first, then stop.
+
+**Ask for the width before the item.** Name the scope you would take and why — "the top three (P0 and the two P1s
+that share a file set)" or "item 1 alone" — and let the user widen or narrow it. Whatever they choose is **one plan
+with a unit per item**, never one plan per item: five artifacts for work that has not started is five approval
+gates, five logs and five `-v2` corrections later. The user saying "all ten" is a ten-unit plan, not a refusal.
+
+An item that can only be closed by an action outside the repo — a tag that ships after the merge, a deploy, a
+credential, another person's click — is listed under a deploy heading, not in the plan's work. It is not an
+acceptance criterion any PR can prove.
 
 | The user picks | Then |
 |---|---|
@@ -110,3 +119,4 @@ Nothing starts before the user picks. Report first, then stop.
 - An item that reappears in three consecutive runs with no action is either misweighted or should be dropped. Say
   which, out loud, in the third run.
 - A source that could not be read is listed, never dropped. Silence is not green.
+- This skill proposes the width of the work, not the number of plans. One plan per approval gate.

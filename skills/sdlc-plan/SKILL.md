@@ -14,6 +14,9 @@ Then: stop. Do not design, do not dispatch. Say "next: sdlc-design (optional) or
 ## Preconditions
 
 - An ask from the human, a card, or an issue. An ambiguous ask is not a plan: name the ambiguity and stop.
+- **A scope.** How many items this plan covers is the human's word, not yours: "the top three", "all ten",
+  "just the revoke". Ten items is one plan with ten units — not ten plans, which would be ten approval gates for
+  work nobody has read. No stated scope means ask for it; do not pick the narrowest one and call it a plan.
 - The work needs more than one obvious step. One-line work needs no plan; say so and let the session do it.
 
 ## The four decisions this skill makes
