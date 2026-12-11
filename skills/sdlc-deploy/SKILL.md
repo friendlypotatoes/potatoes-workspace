@@ -5,7 +5,7 @@ description: Prepare and verify a deploy of shipped code — the window, the pin
 
 # sdlc-deploy
 
-Reads: the merged commit and image digest · the plan artifact · the project's runbook `docs/runbooks/<action>.md` ·
+Reads: `~/.agent/templates/deploy.md` · the merged commit and image digest · the plan artifact · the project's runbook `docs/runbooks/<action>.md` ·
 `~/.agent/STATE.md`
 Writes: `docs/plans/<slug>.deploy.md` — steps as units, each with an observable gate — then records the human's
 outputs against it.
