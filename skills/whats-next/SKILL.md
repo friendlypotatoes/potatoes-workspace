@@ -76,19 +76,44 @@ item goes to P3 with the commit that closed it. This has happened before; that i
 Four short paragraphs, no tables: the one thing on fire; the three that matter this week; what looks urgent and is not,
 with the reason; and what is unknown because a source could not be read.
 
-## Step 7. The plan
+## Step 7. The order
 
-The top 5 in dependency order, not weight order. Say so, and say what reordering costs. One line each:
+The top 5 in dependency order, not weight order. Say so, and say what reordering costs. **Not "the plan"** — most
+of what is on fire is not plan work, and calling the list a plan is how a list of five acts became five plan files.
 
-| What | The check that proves it done | Owns it | Unblocks |
-|---|---|---|---|
-| Fix the tax line mapping | `bun test tax` fails before, passes after | implementor | the go-live card, two invoices |
+Every row carries its **kind**, because the kind decides where the work goes and whether it can be a plan at all:
+
+| Kind | What it means | Where it goes |
+|---|---|---|
+| `code` | a diff plus a command that fails now and passes after | a plan's unit — the only kind that may |
+| `deploy` | a promote, a tag, a release run, an env change, an install | `flow/deploy.md`, a `<plan>.deploy.md` |
+| `decision` | the user's own call, or a seat's verdict | the user, or the advisor seat |
+| `message` | a reply on a PR, an issue, a card | done in the session, no plan |
+| `custody` | a signature, a key, a sealed copy — other hands | the user, with a named person |
+
+| Kind | What | The check that proves it done | Owns it | Unblocks |
+|---|---|---|---|---|
+| `code` | Fix the tax line mapping | `bun test tax` fails before, passes after | implementor | the go-live card |
+| `deploy` | Tag and release 0.4.0 | the tag exists **after** the merge; not provable now | the human | on-prem installs |
+
+Rules for this table, and they are the point of it:
+
+- **A `code` row's check is a command.** If the check is "a tag exists", "a release run is green", "staging answers
+  200", "the file is on your PC", "two signatures are dated" — the row is not `code`, whatever it looks like.
+- **A plan may only be built from `code` rows.** Deploy acts are not units: they cannot be checked before the merge
+  they follow, so an approval gate on them is a gate on a decision already taken.
+- **Name the hands each non-code row needs.** "you (router)", "you + CTO", "after lnd#111" is honest and belongs
+  here — it is why the row is not work an agent can carry.
 
 Then what to drop, and why (already done, misweighted, or not this user's call).
 
 ## Step 8. The width, then the approval gate and the routing
 
 Nothing starts before the user picks. Report first, then stop.
+
+**Count the `code` rows first, out loud.** If the top five contains none, say that instead of proposing a width:
+"nothing here is plan work — four of these are yours to do and one is a deploy". A width question asked over zero
+code rows invites the answer "all of them", which is how five non-code acts became a plan file.
 
 **Ask for the width before the item.** Name the scope you would take and why — "the top three (P0 and the two P1s
 that share a file set)" or "item 1 alone" — and let the user widen or narrow it. Whatever they choose is **one plan
