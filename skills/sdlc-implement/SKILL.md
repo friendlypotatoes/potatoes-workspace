@@ -39,6 +39,11 @@ sdlc-maintain, if you want it".
   (`plan-check --log <plan> implement done u<n> "<gate line>"`), `~/.agent/STATE.md`'s *Where we are* and
   *Last 3 decisions* edited in place (max 30 lines), and the PR body's AC box ticked with `covered:` / `not
   covered:`. A unit with no log line is indistinguishable from one that never ran.
+- **Each check runs once, by one seat**: worker = narrow gate + one whole-diff revert; Verifier = full suite
+  once per wave; reviewer = narrow re-runs + per-finding mutation probes. A fix bundle caps at ~3 findings or one
+  file cluster per worker — more findings means more parallel fix workers.
+- **Resume before relaunch**: a stopped worker is resumed by id with the failing line; a fresh twin re-reads
+  ~50k tokens to fix one test.
 - **A reviewer's verdict is a second dispatch, not a conversation**: each finding re-enters as a unit
   (files, a gate that fails if the fix is reverted, a worker). The main session does not fix findings
   itself; only a `SHIP with nits` wording nit is edited inline.
