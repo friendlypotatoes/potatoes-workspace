@@ -7,7 +7,8 @@
     "okf": "node scripts/okf.mjs",
     "okf:check": "node scripts/okf.mjs --check",
     "check:skills": "bash scripts/check-skills.sh",
-    "check": "npm run okf:check && npm run check:skills"
+    "check": "npm run okf:check && npm run check:skills",
+    "test": "node --test scripts/okf.test.mjs"
   },
   "dependencies": {
     "yaml": "^2.9.1"

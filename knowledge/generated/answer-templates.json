@@ -119,10 +119,10 @@
       }
     ],
     "verified": true,
-    "stale_after": "2027-02-12T00:00:00.000Z",
+    "stale_after": "2027-04-12T00:00:00.000Z",
     "resolvable": true,
     "unresolvable_reason": null,
-    "concept_sha256": "3458718055f7ad88bbe9dbd651b5ec638cd03bd64d6012ca048906fd3c444234"
+    "concept_sha256": "1bdba2cb02a3f64127f653c1fdb6deaf0e8984cd2f1d61562442f0d78ad45308"
   },
   {
     "id": "tpl.morning_loop",
@@ -176,10 +176,10 @@
       }
     ],
     "verified": true,
-    "stale_after": "2027-02-12T00:00:00.000Z",
+    "stale_after": "2027-03-12T00:00:00.000Z",
     "resolvable": true,
     "unresolvable_reason": null,
-    "concept_sha256": "102bd68c076538e7057e3081fb37e2bf812903ef269ea0e44f6dceb7e52a4eb7"
+    "concept_sha256": "cab19575626df1d56d1c4b8850ef5f8777f2d3accb73ed4e5468b73fc07c01b2"
   },
   {
     "id": "tpl.release",
@@ -254,9 +254,9 @@
       }
     ],
     "verified": true,
-    "stale_after": "2027-02-12T00:00:00.000Z",
+    "stale_after": "2027-05-12T00:00:00.000Z",
     "resolvable": true,
     "unresolvable_reason": null,
-    "concept_sha256": "cf6bc0563b3d4e3c87d6432a120e239bc0f85661f27c42703f394e7ea959c061"
+    "concept_sha256": "013c7f425424804784299938a68a64a18e806ecfbf186f34c4072d2010857361"
   }
 ]

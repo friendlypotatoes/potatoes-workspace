@@ -27,7 +27,7 @@ followups:
   - { template: done-gate, params: {}, text: "What counts as done for the checks?" }
   - { template: morning-loop, params: {}, text: "How do I start the day after the release?" }
 verified: [{ by: "human:potatoes", at: 2026-11-12 }]
-stale_after: 2027-02-12
+stale_after: 2027-05-12
 generated: { at: 2026-11-17 }
 ---
 

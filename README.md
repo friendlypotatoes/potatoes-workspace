@@ -5,6 +5,12 @@ them honest. The solid ground is [docs/FINDINGS.md](docs/FINDINGS.md) — the me
 facts from the "Findings Workflows Best Practice" conversation (12 Nov 2026). Everything here traces
 back to it.
 
+> **Requires the private companion repo.** The `sdlc-*` skills are triggers, not the whole procedure:
+> they point at flow files, templates, a plan validator and a seats/prices table that live in the private
+> `agent-states` repo, cloned at `~/.agent` on the owner's machines. On a machine without that clone,
+> those skills cannot run — the daily-loop and reading skills (`whats-next`, `day-start`, `docs-sync`,
+> the atam/verdict/ambiguous trio, `clickup-work`, `handoff`, `overnight-queue`) work standalone.
+
 ## What is here
 
 | Path | What it is |

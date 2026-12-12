@@ -25,6 +25,7 @@ its skills directory (e.g. `~/.claude/skills/` for Claude Code).
 | [sdlc-grill](sdlc-grill/SKILL.md) | One read-only pass over a plan before approval or dispatch: scope, units, gates, ACs, kinds, risks, unknowns. Verdict in the plan log, never an edit. |
 | [sdlc-design](sdlc-design/SKILL.md) | Optional: options, decision and risks before implementing. Grilled once with `architecture-evaluation-atam`. |
 | [sdlc-implement](sdlc-implement/SKILL.md) | Run an approved plan to a PR, in waves when it is wide. The dispatch trigger; the procedure is `~/.agent/flow/implement.md`. |
+| [sdlc-review](sdlc-review/SKILL.md) | Independent read of an open PR against its plan — re-runs every gate, judges correctness/safety/load, then merges or hands back. |
 | [sdlc-deploy](sdlc-deploy/SKILL.md) | Window, pinned dump, rollback name, image actually live, cold-start restore, the business number. Humans hold the hands. |
 | [sdlc-maintain](sdlc-maintain/SKILL.md) | Close out: audit the ACs, file what was learned into its one owner, move the plan to `done/`, regenerate the index. |
 | [clickup-work](clickup-work/SKILL.md) | Card batches for morning triage: bugs, requests, tasks to done, QA re-checks. |

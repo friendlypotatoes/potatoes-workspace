@@ -23,7 +23,7 @@ answer:
 followups:
   - { template: evening-loop, params: {}, text: "How do I end the day?" }
 verified: [{ by: "human:potatoes", at: 2026-11-12 }]
-stale_after: 2027-02-12
+stale_after: 2027-03-12
 generated: { at: 2026-11-17 }
 ---
 

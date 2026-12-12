@@ -9,7 +9,8 @@ them. It is human-curated: an agent may not rewrite a rule here on its own.
    directional.
 2. **Done-gate template.** `knowledge/templates/done-gate.md`. Report commands actually run separately from
    existing coverage, and never verify your own work — name the commands so someone else can re-run them.
-3. **Claude seats get self-contained briefs.** A Claude Code tab (advisor, reviewer) cannot read this repo's
-   skills. Its brief carries the task, the files, the proof table and what to answer. Never "see the skill".
+3. **Claude seats get self-contained briefs.** A Claude Code tab on another machine (advisor, reviewer)
+   cannot read this repo's skills; a local one can — the skills are symlinked into `~/.claude/skills/`.
+   Remote briefs still carry the task, the files, the proof table and what to answer. Never "see the skill".
 4. **The fan-out contract** is `docs/FINDINGS.md` workflow 3: disjoint file sets, waves of 3–5, serial merge,
    the auditor re-running each wave's gates. The dispatch procedure is `~/.agent/flow/implement.md`.

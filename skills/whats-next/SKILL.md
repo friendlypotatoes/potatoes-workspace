@@ -1,6 +1,6 @@
 ---
 name: whats-next
-description: Answer "where does everything stand, and what do I do next?" in one read. It gathers the live state of the project (working tree, open pull requests and issues, ClickUp cards, the state file, the TODOS "Next", open docs questions, recent failures, the user's own asks), merges items that describe the same thing, gives every open item a weight with the arithmetic visible, sorts them into P0-P3, drops what is already done, and asks the user how wide the next plan should be before anything starts. The list is not a set of plans — the user says which items the plan covers and one plan covers exactly those. Use when the user says "what's next", "where do we stand", "where does everything stand", "what is the state of things", "what should I do next", "status of everything", "give me the picture", "what is left", "what is on fire", "triage the backlog", "what do I do this week", "I am back after a week, what happened", or asks what to work on now without naming a single task — even when they do not name this skill.
+description: Answer "where does everything stand, and what do I do next?" in one read. It gathers the live project state (working tree, PRs, issues, cards, state file, TODOS Next, docs questions, recent failures, user asks), merges items that describe the same thing, gives every open item a weight with the arithmetic visible, sorts them into P0-P3, drops what is already done, and asks the user how wide the next plan should be before anything starts. The list is not a set of plans — the user says which items the plan covers and one plan covers exactly those. Use when the user says "what's next", "where do we stand", "where does everything stand", "what is the state of things", "what should I do next", "status of everything", "give me the picture", "what is left", "what is on fire", "triage the backlog", "what do I do this week", "I am back after a week, what happened", or asks what to work on now without naming a single task — even when they do not name this skill.
 ---
 
 # whats-next: the state, the weight, the next thing
@@ -128,7 +128,7 @@ acceptance criterion any PR can prove.
 
 | The user picks | Then |
 |---|---|
-| Something to plan | `sdlc-plan` |
+| Something to plan | `sdlc-plan` (it sizes the work first; XS gets no plan artifact) |
 | A plan to run to a PR, in waves when it is wide | `sdlc-implement` |
 | A design question before implementing | `sdlc-design` |
 | Shipped code to deploy | `sdlc-deploy` |
@@ -137,6 +137,10 @@ acceptance criterion any PR can prove.
 | An evening queue | `overnight-queue` |
 | A design question that needs a verdict | `architecture-evaluation-atam` |
 | One item, small and clear | This session does it, after the user says go |
+
+Route by size (`sdlc-plan` owns the gate): XS and S never become waves and get no design or grill phase;
+M is a plan run sequentially; L is the only size that fans out, and the only one where the reviewer seat is
+the default check rather than the verifier's gate line.
 
 ## Rules
 

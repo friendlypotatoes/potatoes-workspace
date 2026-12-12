@@ -24,7 +24,7 @@ followups:
   - { template: morning-loop, params: {}, text: "How do I start the day after this?" }
   - { template: done-gate, params: {}, text: "What counts as done for each queued task?" }
 verified: [{ by: "human:potatoes", at: 2026-11-12 }]
-stale_after: 2027-02-12
+stale_after: 2027-04-12
 generated: { at: 2026-11-17 }
 ---
 

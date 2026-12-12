@@ -19,6 +19,24 @@ Then: stop. Do not design, do not dispatch. Say "next: sdlc-grill (optional, bef
   work nobody has read. No stated scope means ask for it; do not pick the narrowest one and call it a plan.
 - The work needs more than one obvious step. One-line work needs no plan; say so and let the session do it.
 
+## The size gate — smallest flow that fits, run before the four decisions
+
+Size picks the phases. It never lowers the evidence: every size still needs a gate seen red, an AC provable
+at the PR head, and a human merge. Only phases are skipped.
+
+| Size | Fits when | Flow |
+|---|---|---|
+| XS | one obvious step, gate already known | no plan artifact; the session fixes it, gate red then green, PR, human merges |
+| S | one unit, one file set, no open design choice | one-unit plan; skip `sdlc-design`; grill is `plan-check` only; one worker, no wave. Reviewer only if it touches money, production, auth, data or secrets — otherwise the verifier's gate line plus the human merge is the check |
+| M | several units, or one unit with a design choice still open; nothing touches production, money or `main` | full plan; `sdlc-design` only if the choice is still open after planning; grill rung 4 (`plan-check`) by default, rung 3 only if a gate or AC is disputed; units sequential unless disjoint file sets justify a wave under `sdlc-implement` |
+| L | disjoint units that justify a wave, or any touch of `main`, production, money, secrets or deletion | the full ladder — grill before approval, waves of 3–5 under the fan-out contract, verifier per wave, reviewer seat on the PR |
+
+- Start at the smallest size the evidence fits. Escalate only on a named trigger — the gate cannot be made
+  red, two units turn out to share a file, an AC admits two readings, or production/money/`main` is touched —
+  and name the trigger when you escalate.
+- State the size in the hand-back line (`Size S — next: …`). Do not add a `Size:` header to the plan:
+  `plan-check` has no such key and will not carry it.
+
 ## The four decisions this skill makes
 
 1. **`Type:`** — bug, feature, refactor, improvement, chore. It decides the evidence, never the phase.
