@@ -48,7 +48,7 @@ sdlc-maintain, if you want it".
   (files, a gate that fails if the fix is reverted, a worker). The main session does not fix findings
   itself; only a `SHIP with nits` wording nit is edited inline.
 - **The main session is a foreman**: it writes the plan, hands out units, and reads **gate lines**. It does not
-  implement and does not read diffs — the Verifier seat (`hy4-flash`) re-runs every gate and returns the
+  implement and does not read diffs — the Verifier seat (`muse-ember-1.1`) re-runs every gate and returns the
   lines. A main session that edits code is the step failing, not diligence (`flow/implement.md` step 5).
 - **The fan-out contract** — disjoint file sets, waves of 3–5 (surgery and port never below 3 workers — port runs
   3–4; shallow fix and tests 1–2 by scope), serial merge, the auditor re-running each wave's
