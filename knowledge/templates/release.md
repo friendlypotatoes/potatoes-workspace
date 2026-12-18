@@ -37,7 +37,7 @@ A release is a versioned, published artifact: an app, a package, or the repo's o
 The checks run before the tag. The Release workflow (`.github/workflows/release.yml`) runs the same
 checks again and publishes only when they pass.
 
-The full process lives in `docs/workflows/release.md`.
+The mechanic is `.github/workflows/release.yml` (tag-only publishing, gate first); `docs/workflows/release.md` is a pointer here.
 
 # Computation
 

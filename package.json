@@ -1,5 +1,6 @@
 {
   "name": "potatoes-workspace",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
   "description": "Personal agent workspace: skills, workflow docs grounded in the Findings Workflows Best Practice conversation, and the OKF template compiler.",
@@ -7,7 +8,8 @@
     "okf": "node scripts/okf.mjs",
     "okf:check": "node scripts/okf.mjs --check",
     "check:skills": "bash scripts/check-skills.sh",
-    "check": "npm run okf:check && npm run check:skills",
+    "check": "npm run okf:check && npm run check:skills && npm run check:public",
+    "check:public": "bash scripts/check-public.sh",
     "test": "node --test scripts/okf.test.mjs"
   },
   "dependencies": {

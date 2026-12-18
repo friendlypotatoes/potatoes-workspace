@@ -64,11 +64,11 @@ that hurt most:
 
 | # | Workflow | One line | Detail |
 |---|---|---|---|
-| 1 | Repo-owned state + forced read | `STATE.md` (30 lines max) read before the first edit; the agent answers three probes: branch, last 3 decisions, top open task | `docs/workflows/` + `handoff` skill |
+| 1 | Repo-owned state + forced read | `STATE.md` (30 lines max) read before the first edit; the agent answers three probes: branch, last 3 decisions, top open task | `handoff` skill (state file lives in the private companion repo) |
 | 2 | Done gate | A task is done only when a named command that fails on broken work has passed, with its result line recorded; an auditor re-runs it | `knowledge/templates/done-gate.md` |
 | 3 | Fan-out contract | Every batch plan opens with disjoint file sets, merge order, and the auditor; waves of 3–5 | this file, below |
-| 4 | Morning loop | Load the delta, triage the humans first, pick 2–3 bets, set the guardrails in one line | `docs/workflows/morning-loop.md`, `day-start` skill |
-| 5 | Evening loop | Rewrite `STATE.md`, tick only with proof, queue 1–3 overnight contractor tasks, stop | `docs/workflows/evening-loop.md`, `overnight-queue` skill |
+| 4 | Morning loop | Load the delta, triage the humans first, pick 2–3 bets, set the guardrails in one line | `knowledge/templates/morning-loop.md`, `day-start` skill |
+| 5 | Evening loop | Rewrite `STATE.md`, tick only with proof, queue 1–3 overnight contractor tasks, stop | `knowledge/templates/evening-loop.md`, `overnight-queue` skill |
 | 6 | Scope-based permissions | Pre-approve by scope (integration branches, scratch dirs), not by step; always ask for main, servers, money, secrets, deletions and public artifacts | rule files |
 
 ### The fan-out contract (workflow 3)

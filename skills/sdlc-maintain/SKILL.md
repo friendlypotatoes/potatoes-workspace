@@ -1,6 +1,6 @@
 ---
 name: sdlc-maintain
-description: Close out shipped work — audit every acceptance criterion, file what was learned into its one owning document, move the plan to done, regenerate the index. Procedure is ~/.agent/flow/maintain.md. Use when the user says "close this out", "sync the docs", "file the findings", "what did we learn", "is this actually done", or after a merge at the end of a week.
+description: Close out shipped work — audit every acceptance criterion, file what was learned into its one owning document, move the plan to done, regenerate the index. Procedure is ~/.agent/flow/maintain.md. Use when the user says "close this out", "what did we learn", "is this actually done", or after a merge at the end of a week.
 ---
 
 # sdlc-maintain
@@ -23,7 +23,17 @@ Then: stop. Say "next: sdlc-plan, when there is something new".
    `verdict-triage` when the input is a report or a review.
 3. **Sync the docs** with `docs-sync`: one fact, one home, with a citation.
 4. **Move the plan** to `docs/plans/done/`, writing the shipped sha on it.
-5. **Regenerate the index**: `~/.agent/bin/plan-check --index docs/plans`.
+5. **Regenerate the index**: `~/.agent/bin/plan-check --index docs/plans` (active rows in `INDEX.md`, done rows
+   in `ARCHIVE.md`).
+
+## Retention — the plan is a work order, git is the archive
+
+- Active plans (`docs/plans/*.md`) target ≤3. More than that is a finding: name the stale draft and either
+  approve, supersede, or delete it. An abandoned draft is deleted, never archived — git history remembers it.
+- A done plan pair may leave HEAD after a cooling period (default one quarter) once its `ARCHIVE.md` row
+  carries slug, date and shipped sha: the full text stays reachable at `git show <sha>:<path>`. If an audit
+  needs it in-tree, move it to `docs/plans/archive/<yyyy>/` instead of deleting.
+- `-v2` is only for intent or scope changes. Corrections to an approved plan go in its log, not a new file.
 6. **Record it**: PR body or card comment — what shipped, the gate lines, and one `filed: <item> -> <path>` line
    per thing moved in steps 2–3.
 

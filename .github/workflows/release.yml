@@ -47,6 +47,13 @@ jobs:
       - name: OKF compiler tests
         run: npm test
 
+      - name: Public-repo guard
+        run: bash scripts/check-public.sh
+
+      - name: Package version matches the tag
+        if: startsWith(github.ref, 'refs/tags/')
+        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+
   release:
     name: Publish
     needs: verify

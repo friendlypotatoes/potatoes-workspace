@@ -34,5 +34,10 @@ its skills directory (e.g. `~/.claude/skills/` for Claude Code).
 Only skills I created live here. Skills from shared plugins or other authors are not republished in
 this repo.
 
+**Admission rule.** A new skill needs a real-session failure (an issue with a repro) and trigger
+examples in [`../evals/triggers.md`](../evals/triggers.md). Otherwise extend the nearest existing
+skill — the library is dense on purpose, and the value is in the daily loop, not in more skills.
+
 `bash scripts/check-skills.sh` checks the library's structure: every skill has a `SKILL.md` with a
-name and description, and the name matches the folder.
+name and description, the name matches the folder, and no quoted trigger phrase is claimed by two
+skills. `bash scripts/check-public.sh` guards the whole repo (brands, emails, IPs, secrets, version).

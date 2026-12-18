@@ -37,5 +37,19 @@ for f in skills/*/SKILL.md; do
   n=$(grep -m1 '^description:' "$f" | grep -o ': ' | wc -l | tr -d ' ')
   [ "${n:-0}" -gt 1 ] && { echo "FAIL $f: description contains an unquoted ': ' — the frontmatter will not parse and the skill never loads"; fail=1; }
 done
+# trigger guard: no quoted trigger phrase may be claimed by two skills (routing ambiguity)
+declare -A seen_phrase=()
+for f in skills/*/SKILL.md; do
+  name=$(basename "$(dirname "$f")")
+  while IFS= read -r raw; do
+    phrase=${raw//\"/}
+    [ -z "$phrase" ] && continue
+    if [ -n "${seen_phrase[$phrase]:-}" ] && [ "${seen_phrase[$phrase]}" != "$name" ]; then
+      echo "FAIL $f: trigger phrase \"$phrase\" also claimed by ${seen_phrase[$phrase]} (see evals/triggers.md)"; fail=1
+    else
+      seen_phrase[$phrase]="$name"
+    fi
+  done < <(grep -m1 '^description:' "$f" | grep -o '"[^"]*"' | sort -u)
+done
 [ "$fail" = 0 ] && echo "OK: $(ls -d skills/*/ | wc -l) skill(s) pass."
 exit $fail

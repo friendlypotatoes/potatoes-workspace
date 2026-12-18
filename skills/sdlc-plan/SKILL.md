@@ -37,6 +37,15 @@ at the PR head, and a human merge. Only phases are skipped.
 - State the size in the hand-back line (`Size S — next: …`). Do not add a `Size:` header to the plan:
   `plan-check` has no such key and will not carry it.
 
+## Context budget — history in storage, pointers in context
+
+A fresh session loads, by default: the STATE probes · the **active** rows of `docs/plans/INDEX.md` only ·
+this plan · the log tail (last ~20 lines or grep by phase/unit). Everything else is reached by pointer, on
+demand: a predecessor via `Supersedes:`, a finished plan via its `ARCHIVE.md` row and `git show <sha>:<path>`,
+actual code changes via `git diff` — never by reading `done/` or prior versions wholesale. Target ≈150 loaded
+lines. Additions cost one log line or one unit, never a rewrite: the plan stays frozen (see Retention in
+`sdlc-maintain`).
+
 ## The four decisions this skill makes
 
 1. **`Type:`** — bug, feature, refactor, improvement, chore. It decides the evidence, never the phase.
