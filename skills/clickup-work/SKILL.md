@@ -68,7 +68,7 @@ For each card in "in qa", decide if it is really solved. Do not trust the status
 2. Check the change is on the deploy branch (`git branch -r --contains <sha>`).
 3. Check the behaviour against the card's "Expected Result", with real data where you can: call the API, query the
    database, export the file and count. For UI cards, fetch the route and assert on the response (HTTP
-   black-box); if the claim needs JS-rendered behaviour, use headless Lightpanda (`lightpanda fetch`). Take a
+   black-box); if the claim needs JS-rendered behaviour, use headless Lightpanda (`lightpanda fetch --dump markdown`). Take a
    screenshot (`browse`, the human's browser) only when the Expected Result is itself visual. A
    card that Step 3 already proved done arrives here with its evidence: re-check it, do not trust it.
 4. Give one verdict per card:

@@ -161,7 +161,7 @@ all of it. Three tiers, in order — use the first one whose evidence would go r
    Chromium. It renders in-page JS and returns markdown/text — the behaviour, without images or a full browser:
 
    ```sh
-   lightpanda fetch <url> | grep -F '<rendered text the AC claims>'
+   lightpanda fetch --dump markdown <url> | grep -F '<rendered text the AC claims>'
    ```
 
    (This session's `web_fetch` tool is the same engine.) Tier 2 proves function; it proves nothing about
