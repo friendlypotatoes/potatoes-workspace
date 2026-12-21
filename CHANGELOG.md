@@ -2,18 +2,22 @@
 
 Releases use generated notes from the git tag; this file keeps the human summary per version.
 
-## Unreleased
+## 1.0.0 - 2026-12-21
 
-- Clean-room trial (`scripts/trial.sh`, also in CI): fresh-HOME install, 16 Claude links,
-  plan-check self-test, and byte-identical user files after reinstall. Compatibility table in
-  `docs/compat.md`.
+First stable release: the library is now usable by anyone, not just the owner's machines.
+Skill names and trigger phrases are frozen for 1.x; renames/removals go through an ADR with a
+deprecation note.
+
+- Standalone companion bundle (`companion/`): public flow files, templates and `plan-check` ship in
+  this repo, installed into `~/.agent` by `scripts/install.sh` (missing files only, never
+  overwrites). `models.example.md` + `STATE.example.md` replace the private originals for new users;
+  `scripts/sync-companion.sh` refreshes the bundle from the owner's live `~/.agent`.
 - Stranger-facing docs: README quickstart, worked example plan (`docs/examples/small-plan.md`),
   `CONTRIBUTING.md`, `SECURITY.md`; `package.json` gains a `license` field and the READMEs state
   the MIT redistribution notice.
-- Standalone companion bundle (`companion/`): public flow files, templates and `plan-check` ship in
-  this repo now, installed into `~/.agent` by `scripts/install.sh` (missing files only, never
-  overwrites). `models.example.md` + `STATE.example.md` replace the private originals for new users;
-  `scripts/sync-companion.sh` refreshes the bundle from the owner's live `~/.agent`.
+- Clean-room trial (`scripts/trial.sh`, also in CI): fresh-HOME install, 16 Claude links,
+  plan-check self-test, and byte-identical user files after reinstall. Compatibility table in
+  `docs/compat.md`.
 
 ## 0.2.0 - 2026-12-21
 

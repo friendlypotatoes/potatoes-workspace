@@ -25,7 +25,8 @@ pi install git:github.com/friendlypotatoes/potatoes-workspace   # or copy a skil
 
 Then ask your agent "what's next?" or "day-start". Small work takes the XS/S path in `sdlc-plan`
 (no plan artifact for XS); the full plan → implement → review ladder is only for work that needs it.
-A worked miniature is in [docs/examples/small-plan.md](docs/examples/small-plan.md).
+A worked miniature is in [docs/examples/small-plan.md](docs/examples/small-plan.md);
+tested versions are in [docs/compat.md](docs/compat.md).
 
 ## What is here
 
