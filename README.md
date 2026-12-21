@@ -42,7 +42,9 @@ A template without a human `verified` entry, or past its `stale_after` date, com
 ## Checks
 
 ```sh
-npm run check   # OKF templates + skill library
+npm run check   # OKF templates + skill library + public-repo guard
+npm test        # OKF compiler tests
+bash scripts/doctor.sh   # this machine: pi package, Claude links, companion repo
 ```
 
 These are the done gate (docs/FINDINGS.md, workflow 2). They run in the Release workflow before

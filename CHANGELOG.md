@@ -2,7 +2,23 @@
 
 Releases use generated notes from the git tag; this file keeps the human summary per version.
 
-## Unreleased
+## 0.2.0 - 2026-12-21
+
+- `scripts/doctor.sh`: reports whether this machine sees the workspace (pi package, Claude skill
+  links, private companion); `--fix` creates missing skill symlinks.
+- `evals/triggers.md` settles skill-routing near-misses; `check-skills.sh` now fails when two skills
+  claim the same quoted trigger phrase (collisions de-claimed in `sdlc-maintain`, `sdlc-design`,
+  `verdict-triage`).
+- `scripts/check-public.sh`: brands, emails, IPs and secret-shaped strings guarded across the whole
+  repo, not just `skills/`; `package.json` carries a semver version and CI fails a tag/version mismatch.
+- Plan lifecycle bounded: retention rules in `sdlc-maintain` (active ≤3, abandoned drafts deleted,
+  done plans expire via their archive row + sha) and a context budget in `sdlc-plan` (hot/warm/cold
+  loading). The companion `plan-check --index` now writes active rows to `INDEX.md` and done rows to
+  `ARCHIVE.md`.
+- Worker and Verifier seat defaults named in `overnight-queue`/`sdlc-implement` move to
+  `muse-ember-1.1` at medium effort.
+
+## 0.1.0 - 2026-12-12
 
 - Initial contents: the skill library, docs/FINDINGS.md (the solid ground from the Findings Workflows
   Best Practice conversation), the workflow docs, the OKF v0.2 bundle and compiler, the issue
