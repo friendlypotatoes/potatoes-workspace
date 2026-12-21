@@ -35,7 +35,8 @@ fill in `~/.agent/models.md`.
 | [docs-sync](docs-sync/SKILL.md) | Moves what was learned in findings, chats and comments into the doc under `docs/` that owns it. |
 
 Only skills I created live here. Skills from shared plugins or other authors are not republished in
-this repo.
+this repo. Everything here is MIT licensed (repo-root `LICENSE`); if you redistribute a copy of a
+skill folder, include that copyright and permission notice with it.
 
 **Admission rule.** A new skill needs a real-session failure (an issue with a repro) and trigger
 examples in [`../evals/triggers.md`](../evals/triggers.md). Otherwise extend the nearest existing

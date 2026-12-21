@@ -4,6 +4,9 @@ Releases use generated notes from the git tag; this file keeps the human summary
 
 ## Unreleased
 
+- Stranger-facing docs: README quickstart, worked example plan (`docs/examples/small-plan.md`),
+  `CONTRIBUTING.md`, `SECURITY.md`; `package.json` gains a `license` field and the READMEs state
+  the MIT redistribution notice.
 - Standalone companion bundle (`companion/`): public flow files, templates and `plan-check` ship in
   this repo now, installed into `~/.agent` by `scripts/install.sh` (missing files only, never
   overwrites). `models.example.md` + `STATE.example.md` replace the private originals for new users;

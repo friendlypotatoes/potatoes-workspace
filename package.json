@@ -2,6 +2,7 @@
   "name": "potatoes-workspace",
   "version": "0.2.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "Personal agent workspace: skills, workflow docs grounded in the Findings Workflows Best Practice conversation, and the OKF template compiler.",
   "scripts": {
