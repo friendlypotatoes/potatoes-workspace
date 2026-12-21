@@ -30,6 +30,7 @@ npm ci
 npm run check        # OKF templates + skill library + public guard
 npm test             # OKF compiler tests
 bash scripts/doctor.sh
+bash scripts/trial.sh   # clean-room install in a fresh HOME (also runs in CI)
 ```
 
 All must pass; CI runs the same gate on every push and pull request.

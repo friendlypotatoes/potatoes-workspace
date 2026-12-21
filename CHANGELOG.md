@@ -4,6 +4,9 @@ Releases use generated notes from the git tag; this file keeps the human summary
 
 ## Unreleased
 
+- Clean-room trial (`scripts/trial.sh`, also in CI): fresh-HOME install, 16 Claude links,
+  plan-check self-test, and byte-identical user files after reinstall. Compatibility table in
+  `docs/compat.md`.
 - Stranger-facing docs: README quickstart, worked example plan (`docs/examples/small-plan.md`),
   `CONTRIBUTING.md`, `SECURITY.md`; `package.json` gains a `license` field and the READMEs state
   the MIT redistribution notice.
