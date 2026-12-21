@@ -5,11 +5,12 @@ them honest. The solid ground is [docs/FINDINGS.md](docs/FINDINGS.md) — the me
 facts from the "Findings Workflows Best Practice" conversation (12 Nov 2026). Everything here traces
 back to it.
 
-> **Requires the private companion repo.** The `sdlc-*` skills are triggers, not the whole procedure:
-> they point at flow files, templates, a plan validator and a seats/prices table that live in the private
-> `agent-states` repo, cloned at `~/.agent` on the owner's machines. On a machine without that clone,
-> those skills cannot run — the daily-loop and reading skills (`whats-next`, `day-start`, `docs-sync`,
-> the atam/verdict/ambiguous trio, `clickup-work`, `handoff`, `overnight-queue`) work standalone.
+> **The `sdlc-*` skills need the companion bundle at `~/.agent`** (flow files, templates, the plan
+> validator, a seats table). The public copy ships in [`companion/`](companion/README.md) — run
+> `bash scripts/install.sh` once, fill in your models in `~/.agent/models.md`, and everything runs.
+> The owner's live state/prices stay in the private `agent-states` repo and are never shipped or
+> overwritten. The daily-loop and reading skills (`whats-next`, `day-start`, `docs-sync`, the
+> atam/verdict/ambiguous trio, `clickup-work`, `handoff`, `overnight-queue`) work standalone.
 
 ## What is here
 
@@ -19,7 +20,8 @@ back to it.
 | `docs/FINDINGS.md` | The solid ground: how the work happens, the verdict, 2026 practice as researched, the adopted workflows. |
 | `docs/workflows/` | The daily loops: [release](docs/workflows/release.md), [morning](docs/workflows/morning-loop.md), [evening](docs/workflows/evening-loop.md). |
 | `knowledge/` | OKF v0.2 bundle: the workflows as attested templates, compiled by `scripts/okf.mjs`. |
-| `scripts/` | `okf.mjs` (the OKF template compiler) and `check-skills.sh` (the skill library check). |
+| `companion/` | The public `~/.agent` bundle: `sdlc-*` flow files, templates, `plan-check`, example models/STATE. Installed by `scripts/install.sh`. |
+| `scripts/` | `okf.mjs` (OKF compiler), `check-skills.sh` + `check-public.sh` (guards), `doctor.sh` (machine check), `install.sh`, `sync-companion.sh`. |
 | `.agents/` | Shared agent material: the append-only decision log (`adr/`) and the conventions any harness reads. |
 | `CLAUDE.md` | The rules for agents ([AGENTS.md](AGENTS.md) symlinks it — one source). |
 | `.github/` | Issue templates (bug, config, idea) and the Release workflow — the workflows start with the release. |

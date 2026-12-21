@@ -34,6 +34,7 @@ if [ -d ~/.agent ]; then
     [ -f "$HOME/.agent/$f" ] && ok "agent file $f" || bad "agent file missing: ~/.agent/$f"
   done
   [ -x ~/.agent/bin/plan-check ] && ok "plan-check executable" || bad "plan-check not executable: ~/.agent/bin/plan-check"
+  if grep -q "<provider>" ~/.agent/models.md 2>/dev/null; then warn "models.md is still the unfilled example — replace <provider>/<model> placeholders"; else ok "models.md filled"; fi
 else
   warn "~/.agent companion absent — daily-loop skills work, sdlc-* skills cannot run"
 fi

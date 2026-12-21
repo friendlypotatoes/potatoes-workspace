@@ -1,0 +1,517 @@
+#!/usr/bin/env python3
+"""plan-check: validate a plan artifact. No tokens, no network, no runner.
+
+Usage:
+  plan-check <plan.md>            validate one plan
+  plan-check --index <dir>        rewrite <dir>/INDEX.md (active) + ARCHIVE.md (done) from headers
+  plan-check --log <plan> <phase> <event> [note]
+                                  append one line to <plan>.log.md
+  plan-check --self-test          prove the checker catches the defects that cost money
+
+Exit 0 = no errors (warnings may still print). Exit 1 = at least one error.
+"""
+import os
+import re
+import sys
+import glob
+from datetime import datetime, timezone
+import tempfile
+
+PHASES = {"plan", "design", "implement", "deploy", "maintain"}
+TYPES = {"bug", "feature", "refactor", "improvement", "chore"}
+KEYS = ("Status", "Phase", "Type", "Merge", "Approve", "Reviewed", "Scope", "Do not touch", "Waivers",
+        "Created", "Sha")
+
+
+def is_log(path):
+    return os.path.basename(path).endswith(".log.md")
+
+
+def log_path(plan_path):
+    return re.sub(r"\.md$", "", plan_path) + ".log.md"
+
+
+def append_log(plan_path, phase, event, note=""):
+    """Append-only: one line per state change, never rewritten. The plan stays frozen."""
+    stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+    line = f"{stamp}  {phase:<9} {event:<12} {note}".rstrip()
+    out = log_path(plan_path)
+    fresh = not os.path.exists(out)
+    with open(out, "a", encoding="utf-8") as fh:
+        if fresh:
+            fh.write(f"# Log: {os.path.basename(plan_path)}\n\n"
+                     "Append-only. One line per state change: stamp, phase, event, note.\n\n")
+        fh.write(line + "\n")
+    print(line)
+    # The round count is the only thing that survives a handoff, so it is also the cap: past 3 logged
+    # rounds this returns 1 and the gate goes red, which is the only enforcement a seat cannot talk past.
+    if phase == "review":
+        n = rounds(plan_path)
+        print("  " + round_banner(n))
+        if n > 3:
+            return 1
+    return 0
+
+
+def rounds(plan_path):
+    """Completed review rounds, read from the log. 0 also means 'the seat never logged round 1'."""
+    out = log_path(plan_path)
+    if not os.path.exists(out):
+        return 0
+    with open(out, encoding="utf-8") as fh:
+        return sum(1 for ln in fh if re.match(r"^\S+  review\s", ln))
+
+
+def round_banner(n):
+    """n = rounds already logged. Says what the NEXT round is allowed to be, or that there is none."""
+    if n > 3:
+        return (f"{n} rounds logged, cap is 3: do not review again and do not write a verdict for this one. "
+                "A fourth round needs the human's word in writing, not another handoff.")
+    if n == 3:
+        return "ROUND 4 refused: 3 rounds spent. Hand the PR to the human with all verdicts attached."
+    if n >= 1:
+        return (f"ROUND {n + 1} of 3: verification only - the findings from earlier rounds, closed or not "
+                "closed. No new scope in this round.")
+    return ("ROUND 1 of 3: the full audit. Nothing logged yet - if this is not the first review, the earlier "
+            "rounds were never written down and the cap cannot protect the PR.")
+
+
+def last_event(plan_path):
+    out = log_path(plan_path)
+    if not os.path.exists(out):
+        return "-"
+    lines = [l.strip() for l in open(out, encoding="utf-8")
+             if l.strip() and not l.startswith("#")]
+    return lines[-1].split(None, 2)[-1][:48] if lines else "-"
+
+
+def parse(path):
+    """Two shapes are legal. The readable one (a `### uN` heading with `- key: value` lines) is the default;
+    the one-line pipe form predates it and still parses, so an approved plan keeps validating."""
+    header, units, acs = {}, [], []
+    section, item = None, None
+    with open(path, encoding="utf-8") as fh:
+        for raw in fh:
+            line = raw.rstrip("\n")
+            m = re.match(r"^##\s+(Units|Acceptance)\s*$", line.strip())
+            if m:
+                section, item = m.group(1), None
+                continue
+            h = re.match(r"^###\s+(u\d+|AC\d+)\b\s*[—-]?\s*(.*)$", line.strip())
+            if h and section:
+                item = {"id": h.group(1)}
+                if h.group(2):
+                    item["what"] = h.group(2).strip()
+                (units if section == "Units" else acs).append(item)
+                continue
+            if section is None:
+                for key in KEYS:
+                    if line.startswith(key + ":"):
+                        header[key] = line.split(":", 1)[1].strip()
+                        break
+                continue
+            if not line.startswith("- "):
+                continue
+            body = line[2:].strip()
+            if item is not None:
+                # readable shape: `- files: ...` / `- gate: ...` / `- red <date>: ...`
+                if re.match(r"^(files|goal|gate|proof|covered|not covered|red|green)(\s+[^:]*)?:", body):
+                    k, v = body.split(":", 1)
+                    item[k.strip()] = v.strip()
+                elif body.startswith("""`"""):
+                    item.setdefault("gate", body)
+                continue
+            # legacy one-line record: `u1 | files: ... | goal: ... | gate: ...`
+            parts = [p.strip() for p in body.split("|")]
+            legacy = {"id": parts[0]}
+            for part in parts[1:]:
+                if ":" in part:
+                    k, v = part.split(":", 1)
+                    legacy[k.strip()] = v.strip()
+            (units if section == "Units" else acs).append(legacy)
+    return header, units, acs
+
+
+def check(path):
+    errors, warnings = [], []
+    if is_log(path):
+        return ["this is a log file, not a plan: logs are written by --log, never checked"], [], {}, [], []
+    header, units, acs = parse(path)
+    name = os.path.basename(path)
+
+    status = header.get("Status", "")
+    if not status:
+        errors.append("missing `Status:` (draft or approved)")
+    elif status not in ("draft", "approved", "done"):
+        errors.append(f"Status is '{status}', must be draft or approved")
+    elif status == "done" and "/done/" not in path.replace(os.sep, "/"):
+        errors.append("Status is 'done' but the plan is not under docs/plans/done/")
+
+    if status == "approved":
+        approve = header.get("Approve", "")
+        if not approve or approve == "draft":
+            errors.append("Status approved but `Approve:` still says draft")
+        here = os.path.dirname(os.path.abspath(path))
+        others = [p for p in glob.glob(os.path.join(here, "*.md"))
+                  if os.path.abspath(p) != os.path.abspath(path)
+                  and os.path.basename(p) != "INDEX.md" and not is_log(p)]
+        for other in others:
+            try:
+                if parse(other)[0].get("Status") == "approved":
+                    errors.append(f"two approved plans in one repo: {os.path.basename(other)}")
+                    break
+            except OSError:
+                continue
+
+    phase = header.get("Phase", "")
+    if not phase:
+        errors.append("missing `Phase:`")
+    elif phase not in PHASES:
+        errors.append(f"Phase '{phase}' is not one of {sorted(PHASES)}")
+
+    if not units:
+        errors.append("no units: a plan with nothing to dispatch is not a plan")
+
+    wtype = header.get("Type", "")
+    if not wtype:
+        warnings.append("missing `Type:` (bug|feature|refactor|improvement|chore)")
+    elif wtype not in TYPES:
+        errors.append(f"Type '{wtype}' is not one of {sorted(TYPES)}")
+
+    status = header.get("Status", "").strip().lower()
+    in_done = os.path.basename(os.path.dirname(os.path.abspath(path))) == "done"
+    if status == "done" and not in_done:
+        errors.append("Status: done but the file is not under done/ - a finished plan is archived, not kept")
+    if in_done and status != "done":
+        errors.append(f"archived under done/ but Status is '{header.get('Status', '')}': set Status: done and Sha: <merge sha>")
+    if in_done and "Sha" not in header:
+        warnings.append("archived without Sha: the merge commit is what makes it evidence")
+
+    merge = header.get("Merge", "")
+    if merge and not merge.lower().startswith(("human", "reviewer")):
+        errors.append(f"Merge '{merge}' must start with human or reviewer")
+    elif merge.lower().startswith("reviewer"):
+        warnings.append("Merge grants the reviewer a merge; on probation until its transcripts have caught "
+                        "something five plans running - keep 'human' until then")
+        # The reviewer seat may only merge what it can prove itself.
+        unproven = [a["id"] for a in acs
+                    if a.get("proof", "").lower().startswith(("human", "not verified"))]
+        if unproven and "accept unverified" not in header.get("Waivers", "").lower():
+            errors.append(f"Merge grants the reviewer, but {', '.join(unproven)} cannot be proven by it")
+
+    seen = {}
+    for u in units:
+        uid = u["id"]
+        for field in ("files", "goal", "gate"):
+            if not u.get(field):
+                errors.append(f"{uid}: missing `{field}:`")
+        for f in [x.strip() for x in u.get("files", "").split(",") if x.strip()]:
+            norm = os.path.normpath(f)
+            if norm in seen:
+                errors.append(f"file in two units: {f} ({seen[norm]} and {uid})")
+            else:
+                seen[norm] = uid
+        gate = u.get("gate", "")
+        seen_red = "seen red" in (gate or "") or any(k.startswith("red") for k in u)
+        if gate and not seen_red:
+            if wtype == "bug":
+                errors.append(f"{uid}: a bug needs a gate seen red first, otherwise nothing proves the bug exists")
+            else:
+                warnings.append(f"{uid}: gate has not been seen red, so it is not yet a gate")
+
+    for ac in acs:
+        if not ac.get("proof"):
+            errors.append(f"{ac['id']}: missing `proof:`")
+            continue
+        proof = ac["proof"].lower()
+        # An AC must be true at the PR head, before merge, provable by one person alone from the checkout.
+        # Anything that needs the merge, the deploy, a tag, or another human is a deploy step: it cannot be
+        # checked until the decision it gates has already been taken, which makes it decoration.
+        LATER = re.search(
+            r"staging|production|prod instance|on the server|restart|credential|installed by|cto|"
+            r"\btag\b|release|publish|after (the )?merge|post-merge|deploy|notif|customer|owner|"
+            r"sign(ed)? off|approv|ticket|card (is )?moved|chart|badge|tomorrow|next week", proof)
+        if LATER:
+            errors.append(
+                f"{ac['id']}: proof depends on '{LATER.group(0)}', which does not exist at the PR head. An AC is "
+                "provable now, by one person, from the checkout: the diff and a gate. This is a deploy step -> "
+                f"{os.path.basename(re.sub(r'\.md$', '', path))}.deploy.md")
+        # Structural: a proof is a unit's gate, or a human looking at a screen/artifact, or an admission.
+        # `u2 gate plus human - the owner installs it` is the shape that leaks a deploy step into an AC.
+        if not re.match(r"^(u\d+\s*gate|human\b|not verified\b)", proof):
+            errors.append(
+                f"{ac['id']}: proof '{ac['proof'][:40]}' is not a gate and not a screen - name a unit gate "
+                "(`proof: u3 gate`) or what a person looks at (`proof: human - /route at 1280x800`)")
+        if proof.startswith(("human", "not verified")):
+            waivers = header.get("Waivers", "none")
+            if "accept unverified" in waivers.lower():
+                continue
+            # A draft may carry unproven ACs; only an approved plan must account for them.
+            (errors if status == "approved" else warnings).append(
+                f"{ac['id']}: proof is '{ac['proof']}', which blocks merge without a waiver")
+    if not acs:
+        warnings.append("no acceptance criteria: nothing proves the work was wanted")
+
+    return errors, warnings, header, units, acs
+
+
+def render(path, errors, warnings):
+    print(os.path.basename(path))
+    for e in errors:
+        print(f"  ERROR   {e}")
+    for w in warnings:
+        print(f"  warn    {w}")
+    if not errors:
+        print("  PASS" + (" (with warnings)" if warnings else ""))
+
+
+def write_index(directory):
+    rows = []
+    paths = sorted(glob.glob(os.path.join(directory, "*.md")))
+    paths += sorted(glob.glob(os.path.join(directory, "done", "*.md")))
+    for path in paths:
+        if os.path.basename(path) in ("INDEX.md", "ARCHIVE.md") or is_log(path):
+            continue
+        header, units, acs = parse(path)
+        if not header.get("Status"):
+            continue          # not a plan (a runbook, a note, a log) - keep the index honest
+        rel = os.path.relpath(path, directory)
+        rows.append((header.get("Created") or name_date(path) or created_from_log(path) or "-", rel,
+                     header.get("Status", "?"), header.get("Sha", "-"),
+                     len(units), len(acs), last_event(path)))
+    rows.sort(key=lambda r: (r[0] == "-", r[0], r[1]))
+    active = [r for r in rows if r[2] != "done"]
+    archived = [r for r in rows if r[2] == "done"]
+    def dump(fname, part, title):
+        out = os.path.join(directory, fname)
+        with open(out, "w", encoding="utf-8") as fh:
+            fh.write(f"# {title}\n\nDerived by `plan-check --index`. Do not edit by hand.\n\n")
+            fh.write("| created | plan | status | sha | units | ACs | last event |\n")
+            fh.write("| --- | --- | --- | --- | --- | --- | --- |\n")
+            for r in part:
+                fh.write("| {0} | {1} | {2} | {3} | {4} | {5} | {6} |\n".format(*r))
+        return out
+    out = dump("INDEX.md", active, "Plans (active)")
+    arc = dump("ARCHIVE.md", archived, "Plans (done archive)")
+    print(f"INDEX: {len(active)} active -> {out}; {len(archived)} done -> {arc}")
+    return 0
+
+
+def name_date(path):
+    """A dated filename carries its own creation date, so the plan needs no extra field."""
+    m = re.match(r"^(\d{4}-\d{2}-\d{2})-", os.path.basename(path))
+    return m.group(1) if m else None
+
+
+def created_from_log(path):
+    """The log's first stamped line is when the plan was created - the date the filename carries."""
+    out = log_path(path)
+    if not os.path.exists(out):
+        return None
+    for line in open(out, encoding="utf-8"):
+        m = re.match(r"^(\d{4}-\d{2}-\d{2})T", line)
+        if m:
+            return m.group(1)
+    return None
+
+
+CLEAN = """# Plan: clean
+
+Status: approved
+Phase: implement
+Type: feature
+Approve: human 2026-12-03
+Reviewed: none (validator only)
+Scope: repo
+Do not touch: nothing
+Waivers: none
+
+## Units
+- u1 | files: a.ts, a.test.ts | goal: add | gate: npm test (seen red 2026-12-03) -> PASS 4
+- u2 | files: b.ts | goal: read | gate: npm test (seen red 2026-12-03) -> PASS 6
+
+## Acceptance
+- AC1 | user sees a notification | proof: u1 gate
+"""
+OVERLAP = CLEAN.replace("files: b.ts", "files: a.ts")
+NOGATE = CLEAN.replace(" | gate: npm test (seen red 2026-12-03) -> PASS 6", "")
+NOAC = CLEAN.replace("- AC1 | user sees a notification | proof: u1 gate", "- AC1 | user sees a notification")
+HUMAN = CLEAN.replace("proof: u1 gate", "proof: human — the list screen")
+TWO = CLEAN.replace("# Plan: clean", "# Plan: second")
+BUG_NO_RED = CLEAN.replace("Type: feature", "Type: bug").replace(" (seen red 2026-12-03)", "")
+BAD_TYPE = CLEAN.replace("Type: feature", "Type: improvement-ish")
+MAYBE_MERGE = CLEAN.replace("Scope: repo", "Scope: repo\nMerge: maybe later")
+REVIEWER_BLIND = CLEAN.replace("Scope: repo", "Scope: repo\nMerge: reviewer if every AC is proven").replace(
+    "proof: u1 gate", "proof: human - the list screen")
+
+
+def self_test():
+    cases = [(CLEAN, 0, None), (OVERLAP, 1, "file in two units"), (NOGATE, 1, "missing `gate:`"),
+             (NOAC, 1, "missing `proof:`"), (HUMAN, 1, "blocks merge without a waiver"),
+             (BUG_NO_RED, 1, "a bug needs a gate seen red first"),
+             (BAD_TYPE, 1, "is not one of"),
+             (MAYBE_MERGE, 1, "must start with human or reviewer"),
+             (REVIEWER_BLIND, 1, "cannot be proven by it")]
+    failures = 0
+    with tempfile.TemporaryDirectory() as tmp:
+        for i, (body, want, needle) in enumerate(cases):
+            directory = os.path.join(tmp, f"case{i}")
+            os.makedirs(directory)
+            path = os.path.join(directory, "plan.md")
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write(body)
+            errors, warnings, _, _, _ = check(path)
+            code = 1 if errors else 0
+            hit = needle is None or any(needle in e for e in errors)
+            ok = code == want and hit
+            failures += 0 if ok else 1
+            print(f"  {'PASS' if ok else 'FAIL'}  case{i}: exit {code} (want {want})"
+                  + (f", found '{needle}'" if needle else ""))
+        # two approved plans in one repo
+        directory = os.path.join(tmp, "two")
+        os.makedirs(directory)
+        for fname, body in (("a.md", CLEAN), ("b.md", TWO)):
+            with open(os.path.join(directory, fname), "w", encoding="utf-8") as fh:
+                fh.write(body)
+        errors, _, _, _, _ = check(os.path.join(directory, "a.md"))
+        ok = any("two approved plans" in e for e in errors)
+        failures += 0 if ok else 1
+        print(f"  {'PASS' if ok else 'FAIL'}  case9: two approved plans rejected")
+        # index
+        write_index(directory)
+        reviewer_plan = os.path.join(directory, "c.md")
+        open(reviewer_plan, "w", encoding="utf-8").write(REVIEWER_BLIND.replace("Merge: reviewer if every AC is proven", "Merge: reviewer").replace("proof: human", "proof: u1 gate"))
+        _, w2, _, _, _ = check(reviewer_plan)
+        ok = any("probation" in w for w in w2)
+        failures += 0 if ok else 1
+        print(f"  {'PASS' if ok else 'FAIL'}  case14: Merge: reviewer carries a probation warning")
+        os.remove(reviewer_plan)
+        idx = open(os.path.join(directory, "INDEX.md"), encoding="utf-8").read()
+        ok = idx.count("| a.md |") == 1 and idx.count("| b.md |") == 1
+        failures += 0 if ok else 1
+        print(f"  {'PASS' if ok else 'FAIL'}  case10: --index lists both plans")
+        # log: append is one line, the plan stays untouched, the index shows the last event
+        plan = os.path.join(directory, "a.md")
+        before = open(plan, encoding="utf-8").read()
+        append_log(plan, "implement", "dispatched", "u1,u2 1 wave")
+        append_log(plan, "implement", "u1-gate", "PASS 4/4 re-run by main session")
+        log = open(log_path(plan), encoding="utf-8").read()
+        entries = [l for l in log.splitlines() if re.match(r"^\d{4}-\d{2}-\d{2}T", l)]
+        ok = (len(entries) == 2 and open(plan, encoding="utf-8").read() == before)
+        failures += 0 if ok else 1
+        print(f"  {'PASS' if ok else 'FAIL'}  case11: --log appends twice, plan unchanged")
+        write_index(directory)
+        idx = open(os.path.join(directory, "INDEX.md"), encoding="utf-8").read()
+        ok = "u1-gate" in idx
+        failures += 0 if ok else 1
+        print(f"  {'PASS' if ok else 'FAIL'}  case12: --index carries the last event")
+        errors, _, _, _, _ = check(log_path(plan))
+        ok = any("not a plan" in e for e in errors)
+        failures += 0 if ok else 1
+        print(f"  {'PASS' if ok else 'FAIL'}  case13: a log is never validated as a plan")
+        # the readable shape: headings + bullets, a red line as its own bullet, no pipes anywhere
+        readable = os.path.join(directory, "r.md")
+        open(readable, "w", encoding="utf-8").write("""# Plan: one line
+
+Status: draft
+Phase: plan
+Type: chore
+Merge: human
+Approve: draft
+Reviewed: none
+Waivers: none
+Scope: repo, base develop
+Do not touch: docs
+
+## Units
+
+### u1 - the thing works
+- files: `a.ts`
+- goal: it works
+- gate: `true`
+- red 2026-12-07: exit 1
+- green: exit 0
+
+## Acceptance
+
+### AC1 - a person can see it
+- proof: u1 gate
+- covered: the gate
+- not covered: mobile
+""")
+        errs, warns, hdr, us, as_ = check(readable)
+        ok = (not errs and not any("seen red" in w for w in warns)
+              and len(us) == 1 and len(as_) == 1 and us[0].get("goal") == "it works")
+        failures += 0 if ok else 1
+        print(f"  {'PASS' if ok else 'FAIL'}  case15: the readable heading shape parses, red bullet counts")
+        os.remove(readable)
+        # an AC proven by an environment action is refused: it is a deploy step wearing an AC's clothes
+        for label, bad, want in (
+                ("an environment", "proof: human - the staging door answers 200", "does not exist at the PR head"),
+                ("the merge", "proof: human - production needs tag v0.4.0", "does not exist at the PR head"),
+                ("neither a gate nor a screen", "proof: the diff looks right to me", "not a gate and not a screen")):
+            envp = os.path.join(directory, "env.md")
+            open(envp, "w", encoding="utf-8").write(CLEAN.replace("proof: u1 gate", bad))
+            errs, _, _, _, _ = check(envp)
+            ok = any(want in e for e in errs)
+            failures += 0 if ok else 1
+            print(f"  {'PASS' if ok else 'FAIL'}  case17: an AC that needs {label} is refused")
+            os.remove(envp)
+        # the round cap is a gate, so it must be seen red: 3 logged rounds means the next review is refused
+        for _ in range(3):
+            append_log(plan, "review", "verdict", "a log line")
+        refusals = [round_banner(n) for n in (0, 1, 2, 3, 4)]
+        ok = ("ROUND 1" in refusals[0] and "ROUND 2 of 3" in refusals[1]
+              and "ROUND 3 of 3" in refusals[2] and "ROUND 4 refused" in refusals[3]
+              and "cap is 3" in refusals[4])
+        failures += 0 if ok else 1
+        print(f"  {'PASS' if ok else 'FAIL'}  case16: the round cap goes red at a fourth review")
+        # index split: done plans land in ARCHIVE.md, never in the active INDEX.md a fresh session loads
+        done_dir = os.path.join(directory, "done")
+        os.makedirs(done_dir, exist_ok=True)
+        with open(os.path.join(done_dir, "d.md"), "w", encoding="utf-8") as fh:
+            fh.write(CLEAN.replace("Status: approved", "Status: done\nSha: abc1234"))
+        write_index(directory)
+        idx = open(os.path.join(directory, "INDEX.md"), encoding="utf-8").read()
+        arc = open(os.path.join(directory, "ARCHIVE.md"), encoding="utf-8").read()
+        ok = "d.md" not in idx and "d.md" in arc and "abc1234" in arc
+        failures += 0 if ok else 1
+        print(f"  {'PASS' if ok else 'FAIL'}  case18: --index splits done plans into ARCHIVE.md")
+    print("SELF-TEST PASS" if not failures else f"SELF-TEST FAIL ({failures})")
+    return 0 if not failures else 1
+
+
+def main(argv):
+    if len(argv) == 2 and argv[1] == "--self-test":
+        return self_test()
+    if len(argv) == 3 and argv[1] == "--index":
+        return write_index(argv[2])
+    if len(argv) == 3 and argv[1] == "--rounds":
+        plan = argv[2]
+        if not os.path.exists(plan):
+            print(f"{plan}: not found")
+            return 2
+        n = rounds(plan)
+        print(f"{n} review round(s) logged")
+        print("  " + round_banner(n))
+        return 1 if n >= 3 else 0
+    if len(argv) >= 5 and argv[1] == "--log":
+        plan, phase, event = argv[2], argv[3], argv[4]
+        if not os.path.exists(plan):
+            print(f"{plan}: not found")
+            return 2
+        return append_log(plan, phase, event, " ".join(argv[5:]))
+    if len(argv) != 2:
+        print(__doc__)
+        return 2
+    path = argv[1]
+    if not os.path.exists(path):
+        print(f"{path}: not found")
+        return 2
+    errors, warnings, _, _, _ = check(path)
+    render(path, errors, warnings)
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

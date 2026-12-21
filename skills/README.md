@@ -3,7 +3,10 @@
 Skills I created and use every day. Each folder is one skill: `SKILL.md` plus whatever references,
 scripts or templates it needs. Install the library as a package:
 `pi install git:github.com/friendlypotatoes/potatoes-workspace`. For another harness, copy a folder into
-its skills directory (e.g. `~/.claude/skills/` for Claude Code).
+its skills directory (e.g. `~/.claude/skills/` for Claude Code) — or run `bash scripts/doctor.sh --fix`
+from a clone to symlink all 16 at once. The `sdlc-*` skills also need the companion bundle:
+`bash scripts/install.sh` installs the public copy into `~/.agent` (never overwrites yours), then
+fill in `~/.agent/models.md`.
 
 ## Daily loop (docs/FINDINGS.md, workflows 4–5)
 

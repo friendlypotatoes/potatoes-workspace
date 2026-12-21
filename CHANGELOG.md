@@ -2,6 +2,13 @@
 
 Releases use generated notes from the git tag; this file keeps the human summary per version.
 
+## Unreleased
+
+- Standalone companion bundle (`companion/`): public flow files, templates and `plan-check` ship in
+  this repo now, installed into `~/.agent` by `scripts/install.sh` (missing files only, never
+  overwrites). `models.example.md` + `STATE.example.md` replace the private originals for new users;
+  `scripts/sync-companion.sh` refreshes the bundle from the owner's live `~/.agent`.
+
 ## 0.2.0 - 2026-12-21
 
 - `scripts/doctor.sh`: reports whether this machine sees the workspace (pi package, Claude skill
