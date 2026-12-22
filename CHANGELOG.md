@@ -9,6 +9,7 @@ Releases use generated notes from the git tag; this file keeps the human summary
   the foreman's context. `scripts/pool.sh` plans spawns (`SPAWN`/`BLOCKED`/`QUEUED`) and
   generates reviewer seeds from files. `scripts/coordinator.sh` is the daemon form: watches
   approved plans, spawns pairs to cap, tracks live foreman logs (`status`/`tail`/`stop`).
+  `docs/coordinator.md` documents foreground/tmux/systemd running modes.
 
 ## 1.0.0 - 2026-12-21
 
