@@ -15,6 +15,10 @@ Log: `plan-check --log <plan> review <verdict> "<n> lenses, <n> re-run, <n> refu
 - An open PR whose branch is the plan's branch, and a plan whose `Status:` is approved.
 - **The Reviewer seat from `~/.agent/models.md`** — `claude-haiku-5-5` on either runner, then `gpt-6-luna`. It is the
   one row that is never a worker: haiku reads and refuses, it does not build. Say which seat ran the review.
+- **Instantiated per verdict by the coordinator, never spawned or briefed by the foreman.** Pairing is an
+  assignment (this reviewer owns this plan's verdicts), not shared memory: fresh context each verdict,
+  seeded from files via `templates/spawn-reviewer.md` (plan, log tail, gate lines, diff). History
+  between rounds comes from the log, not from carrying the last session.
 - A model family different from the one that wrote the code. Same family means recompute, not verify: say so.
 - The reviewer is read-only. No commit, no push, no fix. A defect is a report, never an edit.
 

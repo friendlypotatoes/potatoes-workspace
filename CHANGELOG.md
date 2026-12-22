@@ -2,6 +2,13 @@
 
 Releases use generated notes from the git tag; this file keeps the human summary per version.
 
+## Unreleased
+
+- Foreman pool: a coordinator spawns paired foreman+reviewer sessions per approved plan
+  (sized by file-disjoint plans, cap 2/repo), seeded from files per wave/verdict — never from
+  the foreman's context. `scripts/pool.sh` plans spawns (`SPAWN`/`BLOCKED`/`QUEUED`) and
+  generates reviewer seeds from files.
+
 ## 1.0.0 - 2026-12-21
 
 First stable release: the library is now usable by anyone, not just the owner's machines.

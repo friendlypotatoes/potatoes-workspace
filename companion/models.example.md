@@ -10,7 +10,9 @@ expensive model.
 | Seat | What it does | Runner + model | Fallback |
 |---|---|---|---|
 | Main session | reads gate lines, decides, dispatches. Does not implement | `<provider>/<cheap-reasoning-model>`, low effort | — |
-| Reviewer | independent read of a PR vs its plan; never the writer's context | `<provider>/<small-fast-model>`, high effort | `<provider>/<another-small-model>` |
+| Coordinator | holds only the queue table (plan, file set, status, pair slot), assigns plans to free pairs, owns `STATE.md` and merges. Thin context by design: never reads diffs or plan bodies, so anything it spawns inherits little | the human, or a main session kept to assignments only | — |
+| Foreman | per-plan dispatcher (one session per wave, seeded from `templates/spawn-foreman.md`): runs `flow/implement.md` for its plan, spawns workers/verifier, reads gate lines, writes only its plan's log. Paired with a reviewer by assignment, never by shared session | `<provider>/<cheap-reasoning-model>`, low effort (Main session row) | — |
+| Reviewer | one instance per verdict, spawned by the Coordinator (never the foreman), fresh context seeded from files. Independent read of a PR vs its plan; never the writer's context | `<provider>/<small-fast-model>`, high effort | `<provider>/<another-small-model>` |
 | Advisor | one call, grills a plan before approval — a comment, never a gate | `<provider>/<small-fast-model>` (or the human) | none required |
 | Verifier | re-runs every gate, returns lines verbatim, proves never fixes | `<provider>/<cheapest-model>` | — |
 | Worker | one unit, one diff, one gate line | `<provider>/<cheapest-model>` | — |

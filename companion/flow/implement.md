@@ -182,6 +182,25 @@ Three rules, because a screenshot lies easily:
    means the pair shows no change and the AC is unproven. Different widths, different routes or a different browser profile are not a
    pair — the same rule as above, and the reason both frames name their route and viewport.
 
+## Foreman pool — parallel plans, thin coordinator
+
+One **foreman** runs one approved plan end to end; a **reviewer** is co-assigned to the same plan
+(pairing is an assignment, not shared memory — see `flow/review.md`). The advisor writes plans and
+spawns nobody; the coordinator (the human, a thin main session, or `scripts/pool.sh`) spawns both.
+
+- **Sizing.** `pairs = min(approved plans whose file sets are disjoint from running plans, CAP)`
+  with `CAP` default 2 per repo (`POOL_CAP`). XS/S plans get no pair — the session executes inline.
+  M/L plans get one pair; width inside the plan still follows the wave rules above.
+- **Disjointness is across plans too.** Two active plans touching one file never run together; the
+  later one queues with the overlap named. `pool.sh --dry-run` prints `SPAWN` / `BLOCKED` / `QUEUED`.
+- **Lifecycle.** A foreman session lasts one wave: fresh headless spawn (`pi -p` / `claude -p`, or
+  Agent with `inherit_context: false`), seeded only by `templates/spawn-foreman.md` + the plan path;
+  it loads the hot tier (STATE probes, plan, log tail) itself. Continuity lives in the plan log,
+  never in a long-lived session. The foreman writes **only its plan's log** — global `STATE.md`
+  belongs to the coordinator.
+- **Spawn authority.** Foreman spawns workers and the verifier. It never spawns or briefs the
+  reviewer; the coordinator instantiates the reviewer per verdict from files (see `flow/review.md`).
+
 ## Merge
 
 The plan decides who merges, in its `Merge:` field. The procedure is `flow/review.md`: the reviewer re-runs every

@@ -5,7 +5,8 @@ description: Independent read of an open PR against its plan — re-run every ga
 
 # sdlc-review
 
-Reads: the approved plan, its log, the PR and body, the diff · `~/.agent/flow/review.md`
+Reads: the approved plan, its log, the PR and body, the diff · `~/.agent/flow/review.md` (instantiated
+per verdict by the coordinator from files — never spawned or briefed by the foreman)
 Writes: a verdict in the PR (`Role: reviewer`) and a log line. Never the code.
 Then: stop. Hand the PR back, or merge if the plan grants it and every condition holds.
 

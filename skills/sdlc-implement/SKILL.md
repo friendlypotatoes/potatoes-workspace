@@ -5,8 +5,9 @@ description: Run an approved plan to a pull request, in waves when it is wide. T
 
 # sdlc-implement
 
-Reads: `docs/plans/<slug>.md` (approved) · `~/.agent/flow/implement.md` · `~/.agent/models.md` ·
-`~/.pi/agent/AGENTS.md`
+Reads: `docs/plans/<slug>.md` (approved) · `~/.agent/flow/implement.md` (incl. the Foreman pool:
+coordinator-spawned foreman+reviewer pairs sized by disjoint approved plans, `scripts/pool.sh`) ·
+`~/.agent/models.md` · `~/.pi/agent/AGENTS.md`
 Writes: a branch and a PR. Never the plan.
 Then: hand the PR to the reviewer tab yourself (`templates/reviewer-brief.md` -> `/tmp/review-<n>.md`, then
 `hc ls --json`, `hc put`, `hc send "REVIEW-<n>: read the brief and post your verdict on PR #<n>"`) and stop.

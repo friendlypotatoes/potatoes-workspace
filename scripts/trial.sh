@@ -36,5 +36,17 @@ HOME=$T bash scripts/install.sh >/dev/null || { say "FAIL reinstall"; fail=1; }
 after=$(sha256sum "$T/.agent/STATE.md" "$T/.agent/models.md" "$T/.agent/flow/plan.md" | sha256sum)
 [ "$before" = "$after" ] && say "user files byte-identical after reinstall" || { say "FAIL user files changed on reinstall"; fail=1; }
 
+say "pool planner (disjoint / blocked / cap)"
+mkdir -p "$T/plans"
+printf 'Status: approved\n- u1 | files: a.ts, b.ts | goal: x\n' > "$T/plans/a.md"
+printf 'Status: approved\n- u1 | files: c.ts | goal: y\n' > "$T/plans/b.md"
+printf 'Status: approved\n- u1 | files: a.ts | goal: z\n' > "$T/plans/c.md"
+printf 'Status: approved\n- u1 | files: e.ts | goal: w\n' > "$T/plans/e.md"
+pout=$(POOL_CAP=2 bash scripts/pool.sh --dry-run "$T/plans" 2>&1)
+ns=$(printf '%s\n' "$pout" | grep -c '^SPAWN' || true)
+nb=$(printf '%s\n' "$pout" | grep -c 'BLOCKED.*overlap' || true)
+nq=$(printf '%s\n' "$pout" | grep -c 'QUEUED.*cap' || true)
+[ "$ns" = 2 ] && [ "$nb" = 1 ] && [ "$nq" = 1 ] && say "pool: 2 SPAWN, 1 BLOCKED(overlap), 1 QUEUED(cap)" || { say "FAIL pool planner:"; printf '%s\n' "$pout"; fail=1; }
+
 [ "$fail" = 0 ] && echo "TRIAL PASS" || echo "TRIAL FAIL"
 exit $fail
