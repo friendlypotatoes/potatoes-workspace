@@ -144,29 +144,55 @@ Every tick in the PR body carries what the gate exercised and what it did not:
 `not covered` is what a reviewer reads first. A tick without it is a claim, and a claim is what AC2 of
 `ci-local-gate` was: proven in one direction, failing open in another.
 
-**A UI change proves itself with a before/after pair, not with a sentence.** One pair per changed view, each pair
-taken on the same route at the same viewport, and the route plus viewport written next to it:
+**A UI change proves itself at the cheapest tier that can falsify it, not with a sentence.** A browser is the
+last resort, not the first: Chromium is heavy to run and every screenshot an agent loads costs image tokens on
+all of it. Three tiers, in order — use the first one whose evidence would go red if the AC were false:
 
-```
-- [x] AC3 the empty state says what to do next | proof: screenshots
-      before: ~/.agent/out/shots/empty-state/before.png (/licenses, 1280x800) · after: …/after.png (same)
-      diff: ~/.agent/out/shots/empty-state/diff.png — 41x1 region, not blank
-      covered: default, empty, and one row added · not covered: mobile (375x812), RTL
-```
+1. **HTTP black-box (default).** Fetch the route and assert on the response — status, and the content the AC
+   claims is present (or absent). Text in, text out, no browser at all:
 
-Three rules, because a screenshot lies easily:
+   ```sh
+   curl -s -o /dev/null -w '%{http_code}' <url>        # 200, or the AC's expected status
+   curl -s <url> | grep -F '<text the AC claims>'      # present; invert for must-not-appear claims
+   ```
 
-1. **Same view and same width in both**, or the pair shows two changes and proves neither. Name the route and the
-   viewport — an unlabelled image cannot be reproduced.
-2. **The pair is named in the PR body, and lives outside the repo.** Saved under `~/.agent/out/shots/<slug>/` and
-   listed in the ledger with its path, route and viewport — screenshots are not committed, they are attached by the
-   human when they want them visible. A `/tmp` path is not evidence; a named path plus the diff result is.
-3. **No browser, no tick.** If the agent cannot capture the frame, the AC stays `not verified — needs a human
-   screenshot run, <route>` and blocks merge unless the human waives it. Asking for the pair is the correct
-   outcome; ticking it on a description is not.
+2. **Rendered functionality: Lightpanda.** If the claim is about what the page *does* once JavaScript runs
+   (rendered list, empty state swapped in, computed content), fetch it with headless Lightpanda instead of
+   Chromium. It renders in-page JS and returns markdown/text — the behaviour, without images or a full browser:
 
-   On this machine `browse` drives the human's own Brave, so a UI AC is provable by an agent without a login
-   script. One tab, one viewport, one route:
+   ```sh
+   lightpanda fetch --dump markdown <url> | grep -F '<rendered text the AC claims>'
+   ```
+
+   (This session's `web_fetch` tool is the same engine.) Tier 2 proves function; it proves nothing about
+   appearance.
+
+3. **Visual ACs only: a screenshot pair.** When the claim *is* appearance — layout, spacing, a state styled
+   differently — tiers 1–2 cannot falsify it, so take the before/after pair as before. One pair per changed
+   view, same route at the same viewport, route plus viewport written next to it:
+
+   ```
+   - [x] AC3 the empty state says what to do next | proof: screenshots (tier 3 — visual claim)
+         before: ~/.agent/out/shots/empty-state/before.png (/licenses, 1280x800) · after: …/after.png (same)
+         diff: ~/.agent/out/shots/empty-state/diff.png — 41x1 region, not blank
+         covered: default, empty, and one row added · not covered: mobile (375x812), RTL
+   ```
+
+Three rules, because every tier lies easily:
+
+1. **Name the route, the tier and the expectation.** An unlabelled result cannot be reproduced: HTTP status or
+   grep text (tiers 1–2), or route and viewport (tier 3). The ledger line carries the command and what it returned.
+2. **Tier-3 artefacts are named in the PR body, and live outside the repo.** Saved under
+   `~/.agent/out/shots/<slug>/` and listed in the ledger with path, route and viewport — screenshots are not
+   committed, they are attached by the human when they want them visible. A `/tmp` path is not evidence; a named
+   path plus the diff result is.
+3. **No proof at the tier the AC needs, no tick.** A tier-1/2 pass does not tick a visual AC, and a screenshot
+   does not substitute for a functional assertion. If the tier the AC needs cannot be run, the AC stays
+   `not verified — needs a human screenshot run, <route>` (tier 3) and blocks merge unless the human waives it.
+   Asking for the pair is the correct outcome; ticking it on a description is not.
+
+   On this machine `browse` drives the human's own Brave, so a tier-3 AC is provable by an agent without a login
+   script. One tab, one viewport, one route, smallest viewport that shows the claim:
 
    ```sh
    browse navigate <url>                                  # prints the tab id

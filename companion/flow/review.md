@@ -56,9 +56,11 @@ Log: `plan-check --log <plan> review <verdict> "<n> lenses, <n> re-run, <n> refu
 
    Where the sub-agents work is not optional: `isolation: worktree` off (read-only), and never in the implementer's
    worktree while it is mid-edit — read the PR head in your own detached checkout, as the transcripts above do.
-4. **For a UI change, check the pair before the prose.** Both frames present, same route, same viewport, and the
-   difference the AC claims is visible at a glance. One frame, two viewports, or a screenshot of a different
-   route proves nothing — refuse the AC and say which of the three is missing.
+4. **For a UI change, check the proof at its tier before the prose** (`flow/implement.md`). Functional ACs:
+   HTTP black-box or Lightpanda evidence present and asserting what the AC claims — a screenshot does not
+   substitute, and neither substitutes for the other. Visual ACs only: both frames present, same route, same
+   viewport, difference visible at a glance — one frame, two viewports, or a screenshot of a different route
+   proves nothing. Refuse the AC and say which piece is missing.
 5. **Check the diff is inside the plan's file sets.** Anything else is out of scope, even if it is an improvement.
 6. **Check the gate can fail, and that it runs today.** A gate that would pass with the fix reverted proves
    nothing: say so and refuse. And an AC whose proof needs the merge, the deploy, a tag, or another person is not
