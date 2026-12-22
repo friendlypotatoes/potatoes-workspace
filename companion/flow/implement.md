@@ -200,6 +200,10 @@ spawns nobody; the coordinator (the human, a thin main session, or `scripts/pool
   belongs to the coordinator.
 - **Spawn authority.** Foreman spawns workers and the verifier. It never spawns or briefs the
   reviewer; the coordinator instantiates the reviewer per verdict from files (see `flow/review.md`).
+- **Daemon form (optional).** `scripts/coordinator.sh` holds the coordinator role continuously:
+  watches the plans dir, spawns pairs to cap, reaps finished foremen, warns on stale logs.
+  Visibility: `coordinator.sh status|tail <plan>|stop` (state under `~/.local/state/potatoes-pool`).
+  Run it somewhere you can see it — the foreman log is the window into a headless run.
 
 ## Merge
 

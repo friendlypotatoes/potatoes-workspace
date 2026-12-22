@@ -48,5 +48,11 @@ nb=$(printf '%s\n' "$pout" | grep -c 'BLOCKED.*overlap' || true)
 nq=$(printf '%s\n' "$pout" | grep -c 'QUEUED.*cap' || true)
 [ "$ns" = 2 ] && [ "$nb" = 1 ] && [ "$nq" = 1 ] && say "pool: 2 SPAWN, 1 BLOCKED(overlap), 1 QUEUED(cap)" || { say "FAIL pool planner:"; printf '%s\n' "$pout"; fail=1; }
 
+say "coordinator --once (fake runner, live tracking)"
+cout=$(POOL_RUNNER=true POOL_STATE_DIR="$T/poolstate" POOL_CAP=2 bash scripts/coordinator.sh --once "$T/plans" 2>&1)
+ndone=$(grep -c . "$T/poolstate/completed.tsv" 2>/dev/null || true)
+grep -q "foreman-pool" "$T/plans/a.log.md" 2>/dev/null && clog=1 || clog=0
+[ "$ndone" = 2 ] && [ "$clog" = 1 ] && say "coordinator: 2 foremen completed, dispatched/pool-done logged" || { say "FAIL coordinator:"; printf '%s\n' "$cout"; fail=1; }
+
 [ "$fail" = 0 ] && echo "TRIAL PASS" || echo "TRIAL FAIL"
 exit $fail

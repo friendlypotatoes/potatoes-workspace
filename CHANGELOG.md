@@ -7,7 +7,8 @@ Releases use generated notes from the git tag; this file keeps the human summary
 - Foreman pool: a coordinator spawns paired foreman+reviewer sessions per approved plan
   (sized by file-disjoint plans, cap 2/repo), seeded from files per wave/verdict — never from
   the foreman's context. `scripts/pool.sh` plans spawns (`SPAWN`/`BLOCKED`/`QUEUED`) and
-  generates reviewer seeds from files.
+  generates reviewer seeds from files. `scripts/coordinator.sh` is the daemon form: watches
+  approved plans, spawns pairs to cap, tracks live foreman logs (`status`/`tail`/`stop`).
 
 ## 1.0.0 - 2026-12-21
 

@@ -37,7 +37,7 @@ tested versions are in [docs/compat.md](docs/compat.md).
 | `docs/workflows/` | The daily loops: [release](docs/workflows/release.md), [morning](docs/workflows/morning-loop.md), [evening](docs/workflows/evening-loop.md). |
 | `knowledge/` | OKF v0.2 bundle: the workflows as attested templates, compiled by `scripts/okf.mjs`. |
 | `companion/` | The public `~/.agent` bundle: `sdlc-*` flow files, templates, `plan-check`, example models/STATE. Installed by `scripts/install.sh`. |
-| `scripts/` | `okf.mjs` (OKF compiler), `check-skills.sh` + `check-public.sh` (guards), `doctor.sh` (machine check), `install.sh`, `sync-companion.sh`. |
+| `scripts/` | `okf.mjs` (OKF compiler), `check-skills.sh` + `check-public.sh` (guards), `doctor.sh` (machine check), `install.sh`, `sync-companion.sh`, `pool.sh` + `coordinator.sh` (foreman pool). |
 | `.agents/` | Shared agent material: the append-only decision log (`adr/`) and the conventions any harness reads. |
 | `CLAUDE.md` | The rules for agents ([AGENTS.md](AGENTS.md) symlinks it — one source). |
 | `.github/` | Issue templates (bug, config, idea) and the Release workflow — the workflows start with the release. |
