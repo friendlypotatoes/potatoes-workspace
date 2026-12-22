@@ -17,17 +17,28 @@ Closing the terminal stops the daemon (already-running foremen keep their logs; 
 start re-derives state from plan files). State lives in
 `~/.local/state/potatoes-pool/` (`POOL_STATE_DIR` to override).
 
-## 2. tmux (survives closing the window)
+## 2. A persistent pane (survives closing the window)
+
+Either a tmux session, or a dedicated herdr pane (the same pattern as the advisor/reviewer
+tabs — herdr keeps it alive when its window closes):
 
 ```sh
 tmux new-session -d -s pool 'bash scripts/coordinator.sh'
-tmux attach -t pool        # watch live
-# detach with Ctrl-B d; the daemon keeps running
-tmux kill-session -t pool  # stop it for good
+tmux attach -t pool        # watch live; detach with Ctrl-B d, daemon keeps running
+# herdr: open a pane/tab for the pool and run the same command in it
+bash scripts/coordinator.sh status   # from anywhere: running/done/blocked table
 ```
 
-This is the right step once the first live runs look boring: same visibility, no babysitting
-a terminal tab.
+No pane tool handy? Detached background works too — `status`/`tail` read the same state:
+
+```sh
+nohup bash scripts/coordinator.sh > ~/.local/state/potatoes-pool/daemon.log 2>&1 &
+bash scripts/coordinator.sh stop     # stop tracked foremen when done
+```
+
+Any of these is the right step once the first live runs look boring: same visibility, no
+babysitting a terminal tab. The coordinator seat itself has no model — the daemon is bash;
+when a human/thin main fills the seat, pin nothing extra (see `models.md`).
 
 ## 3. systemd user service (boots on its own) — only if wanted
 
