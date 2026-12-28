@@ -56,7 +56,10 @@ Log: `plan-check --log <plan> review <verdict> "<n> lenses, <n> re-run, <n> refu
 
    Where the sub-agents work is not optional: `isolation: worktree` off (read-only), and never in the implementer's
    worktree while it is mid-edit — read the PR head in your own detached checkout, as the transcripts above do.
-4. **For a UI change, check the proof at its tier before the prose** (`flow/implement.md`). Functional ACs:
+4. **For a UI change, check the proof at its tier before the prose** (`flow/implement.md`). First: the PR
+   body must carry an **Evidence section** (PR template) naming the tier and the proof or artefact
+   path — or an explicit `n/a` with a reason. No section, no verdict: refuse and name the omission.
+   Functional ACs:
    HTTP black-box or Lightpanda evidence present and asserting what the AC claims — a screenshot does not
    substitute, and neither substitutes for the other. Visual ACs only: both frames present, same route, same
    viewport, difference visible at a glance — one frame, two viewports, or a screenshot of a different route

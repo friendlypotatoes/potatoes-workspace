@@ -37,6 +37,17 @@ Roles, not names. No emails, handles, client names or other personal identifiers
 |---|---|---|
 | `path/to/file` | added / changed / removed | one line |
 
+## Evidence
+
+<!-- Tiered proof (flow/implement.md): tier 1 HTTP black-box, tier 2 Lightpanda text,
+tier 3 screenshot pair for visual claims only. Paste commands + output, attach screenshots,
+or name the artefact path + route + viewport. Local paths alone prove nothing to a reader
+without the files. No UI/functional claim: write "n/a — <reason>". -->
+
+- Tier:
+- Proof:
+- Artefacts (attached or named path/route/viewport, or n/a):
+
 ## Done gate
 
 <!-- docs/FINDINGS.md, workflow 2. Paste each command and its result line. -->
@@ -60,6 +71,7 @@ Roles, not names. No emails, handles, client names or other personal identifiers
 ## Checklist
 
 - [ ] One scope; unrelated problems are listed above, not fixed here.
+- [ ] Evidence section filled (tier + proof/artefact, or n/a with a reason).
 - [ ] No personal identifier, client name, internal repo name or secret in the diff or this text.
 - [ ] `CHANGELOG.md` updated if something versioned changed.
 - [ ] Nothing pushed to `main`; merge is by a human who read the diff.
