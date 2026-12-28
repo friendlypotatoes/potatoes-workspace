@@ -4,6 +4,9 @@ Releases use generated notes from the git tag; this file keeps the human summary
 
 ## Unreleased
 
+- PR template gains an Evidence section (tiered proof, artefact path or explicit n/a);
+  the review flow refuses a verdict when the section is missing.
+
 - Foreman pool: a coordinator spawns paired foreman+reviewer sessions per approved plan
   (sized by file-disjoint plans, cap 2/repo), seeded from files per wave/verdict — never from
   the foreman's context. `scripts/pool.sh` plans spawns (`SPAWN`/`BLOCKED`/`QUEUED`) and
